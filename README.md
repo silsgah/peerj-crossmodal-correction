@@ -19,18 +19,11 @@ The layout follows the PeerJ LaTeX template maintained by Overleaf and PeerJ: <h
 
 ## Changes in this working copy
 
-- Converted the Elsevier `elsarticle` front matter to the PeerJ author, affiliation, corresponding-author, and abstract format.
 - Corrected the strongest pose perturbation from 2.5 degrees to 2.0 degrees to match `eval_pose_robustness.py` and `pose_robustness_full312.log` in the old Lightning Studio.
 - Added the 10,000-resample paired scene-bootstrap interval [4.98, 6.22] HM points to the ScanNet200 direct-versus-verified result.
 - Added GeoOpen3D (2026) to related work and a separately labeled table of published ScanNet200 open-vocabulary results from RegionPLC, Mosaic3D, MPEC, and UniM-OV3D. The manuscript explains that these use different protocols and are context, not direct numerical comparisons to the GFS-PCS evaluation.
 - Added the zero-shot OpenScene result reported by GFS-VL on the matching ScanNet200 GFS-PCS benchmark. Marked GFS-VL and HOP3D values as 5-shot references; the proposed pipeline uses no few-shot support.
 - Changed bibliography formatting from Elsevier numeric style to the PeerJ template's author-year style.
-
-## Author information still to confirm before submission
-
-- Confirm the corresponding-author email and affiliation details.
-- The public repository URL is now included in the manuscript; select a code license and consider archiving a version with a DOI before submission.
-- Complete PeerJ's required author contribution, funding, competing-interest, and other declarations in the submission system/manuscript.
 
 ## Availability statement status
 
