@@ -1,0 +1,349 @@
+========================================================================================
+ACCV OCCLUSION / Z-BUFFER CONTROL
+========================================================================================
+cache       : /teamspace/studios/this_studio/VisualPromptGFSS/rcasa/experiments/accv_rebuttal/dense57
+frames      : /teamspace/studios/this_studio/VisualPromptGFSS/cgs3d/data/scannet/frames2d
+scenes      : 312
+tau         : 0.5
+stride      : 1
+epsilons    : (0.02, 0.05, 0.1)
+
+[  1/312] scene0011_00  N=237,360  frames= 60  time=0.1m
+[  2/312] scene0011_01  N=239,261  frames= 69  time=0.2m
+[  3/312] scene0015_00  N=217,086  frames= 50  time=0.2m
+[  4/312] scene0019_00  N=136,769  frames= 15  time=0.2m
+[  5/312] scene0019_01  N=165,356  frames= 16  time=0.3m
+[  6/312] scene0025_00  N=173,392  frames= 98  time=0.4m
+[  7/312] scene0025_01  N=165,720  frames= 89  time=0.5m
+[  8/312] scene0025_02  N=177,900  frames= 38  time=0.5m
+[  9/312] scene0030_00  N=293,811  frames= 63  time=0.6m
+[ 10/312] scene0030_01  N=284,801  frames= 42  time=0.7m
+[ 11/312] scene0030_02  N=284,243  frames= 49  time=0.7m
+[ 12/312] scene0046_00  N=186,857  frames=124  time=0.9m
+[ 13/312] scene0046_01  N=198,471  frames=124  time=1.0m
+[ 14/312] scene0046_02  N=199,774  frames= 63  time=1.1m
+[ 15/312] scene0050_00  N=211,406  frames=117  time=1.2m
+[ 16/312] scene0050_01  N=199,034  frames= 93  time=1.3m
+[ 17/312] scene0050_02  N=196,815  frames=110  time=1.4m
+[ 18/312] scene0063_00  N=76,966  frames= 15  time=1.4m
+[ 19/312] scene0064_00  N=230,672  frames= 31  time=1.4m
+[ 20/312] scene0064_01  N=195,252  frames= 21  time=1.5m
+[ 21/312] scene0077_00  N=92,807  frames= 13  time=1.5m
+[ 22/312] scene0077_01  N=90,381  frames= 24  time=1.5m
+[ 23/312] scene0081_00  N=51,381  frames=  8  time=1.5m
+[ 24/312] scene0081_01  N=179,955  frames= 36  time=1.6m
+[ 25/312] scene0081_02  N=153,929  frames= 32  time=1.6m
+[ 26/312] scene0084_00  N=116,845  frames= 50  time=1.6m
+[ 27/312] scene0084_01  N=111,833  frames= 42  time=1.7m
+[ 28/312] scene0084_02  N=98,346  frames= 28  time=1.7m
+[ 29/312] scene0086_00  N=124,572  frames= 36  time=1.7m
+[ 30/312] scene0086_01  N=124,210  frames= 35  time=1.8m
+[ 31/312] scene0086_02  N=124,091  frames= 32  time=1.8m
+[ 32/312] scene0088_00  N=166,872  frames= 28  time=1.8m
+[ 33/312] scene0088_01  N=145,650  frames= 27  time=1.9m
+[ 34/312] scene0088_02  N=170,685  frames= 56  time=1.9m
+[ 35/312] scene0088_03  N=136,812  frames= 40  time=2.0m
+[ 36/312] scene0095_00  N=214,895  frames= 41  time=2.0m
+[ 37/312] scene0095_01  N=216,254  frames= 40  time=2.1m
+[ 38/312] scene0100_00  N=52,304  frames= 26  time=2.1m
+[ 39/312] scene0100_01  N=51,211  frames= 28  time=2.1m
+[ 40/312] scene0100_02  N=50,328  frames= 25  time=2.2m
+[ 41/312] scene0131_00  N=177,091  frames= 27  time=2.2m
+[ 42/312] scene0131_01  N=172,221  frames= 29  time=2.2m
+[ 43/312] scene0131_02  N=140,599  frames= 21  time=2.3m
+[ 44/312] scene0139_00  N=72,007  frames= 23  time=2.3m
+[ 45/312] scene0144_00  N=126,879  frames= 36  time=2.3m
+[ 46/312] scene0144_01  N=116,341  frames= 34  time=2.3m
+[ 47/312] scene0146_00  N=60,438  frames= 36  time=2.3m
+[ 48/312] scene0146_01  N=59,330  frames= 28  time=2.4m
+[ 49/312] scene0146_02  N=64,383  frames= 35  time=2.4m
+[ 50/312] scene0149_00  N=162,396  frames= 36  time=2.4m
+[ 51/312] scene0153_00  N=47,709  frames= 15  time=2.4m
+[ 52/312] scene0153_01  N=49,553  frames= 19  time=2.5m
+[ 53/312] scene0164_00  N=94,315  frames= 48  time=2.5m
+[ 54/312] scene0164_01  N=88,073  frames= 21  time=2.5m
+[ 55/312] scene0164_02  N=92,825  frames= 31  time=2.5m
+[ 56/312] scene0164_03  N=89,190  frames= 28  time=2.6m
+[ 57/312] scene0169_00  N=239,354  frames= 51  time=2.6m
+[ 58/312] scene0169_01  N=228,074  frames= 38  time=2.7m
+[ 59/312] scene0187_00  N=173,752  frames= 57  time=2.7m
+[ 60/312] scene0187_01  N=144,163  frames= 46  time=2.8m
+[ 61/312] scene0193_00  N=101,783  frames= 18  time=2.8m
+[ 62/312] scene0193_01  N=93,668  frames= 11  time=2.8m
+[ 63/312] scene0196_00  N=146,032  frames= 40  time=2.9m
+[ 64/312] scene0203_00  N=205,756  frames= 37  time=2.9m
+[ 65/312] scene0203_01  N=206,210  frames= 36  time=3.0m
+[ 66/312] scene0203_02  N=238,392  frames= 52  time=3.0m
+[ 67/312] scene0207_00  N=304,396  frames= 50  time=3.1m
+[ 68/312] scene0207_01  N=269,274  frames= 49  time=3.2m
+[ 69/312] scene0207_02  N=347,322  frames= 65  time=3.2m
+[ 70/312] scene0208_00  N=407,386  frames= 60  time=3.3m
+[ 71/312] scene0217_00  N=126,385  frames= 32  time=3.4m
+[ 72/312] scene0221_00  N=185,828  frames= 25  time=3.4m
+[ 73/312] scene0221_01  N=170,654  frames= 19  time=3.4m
+[ 74/312] scene0222_00  N=234,831  frames=136  time=3.6m
+[ 75/312] scene0222_01  N=235,777  frames=104  time=4.0m
+[ 76/312] scene0231_00  N=419,537  frames=111  time=4.2m
+[ 77/312] scene0231_01  N=438,565  frames=109  time=4.3m
+[ 78/312] scene0231_02  N=353,013  frames= 79  time=4.5m
+[ 79/312] scene0246_00  N=201,062  frames= 74  time=4.5m
+[ 80/312] scene0249_00  N=331,031  frames= 69  time=4.7m
+[ 81/312] scene0251_00  N=226,765  frames= 39  time=4.7m
+[ 82/312] scene0256_00  N=108,517  frames= 36  time=4.7m
+[ 83/312] scene0256_01  N=111,617  frames= 45  time=4.8m
+[ 84/312] scene0256_02  N=92,069  frames= 30  time=4.8m
+[ 85/312] scene0257_00  N=180,928  frames= 40  time=4.9m
+[ 86/312] scene0277_00  N=79,184  frames= 27  time=4.9m
+[ 87/312] scene0277_01  N=82,628  frames= 23  time=4.9m
+[ 88/312] scene0277_02  N=82,251  frames= 21  time=4.9m
+[ 89/312] scene0278_00  N=77,020  frames= 20  time=4.9m
+[ 90/312] scene0278_01  N=83,269  frames= 18  time=5.0m
+[ 91/312] scene0300_00  N=140,216  frames= 44  time=5.0m
+[ 92/312] scene0300_01  N=173,223  frames= 44  time=5.0m
+[ 93/312] scene0304_00  N=164,016  frames= 45  time=5.1m
+[ 94/312] scene0307_00  N=371,616  frames= 52  time=5.2m
+[ 95/312] scene0307_01  N=412,511  frames= 82  time=5.3m
+[ 96/312] scene0307_02  N=408,633  frames= 53  time=5.4m
+[ 97/312] scene0314_00  N=87,446  frames= 24  time=5.4m
+[ 98/312] scene0316_00  N=78,769  frames= 20  time=5.4m
+[ 99/312] scene0328_00  N=111,467  frames= 35  time=5.5m
+[100/312] scene0329_00  N=355,413  frames= 39  time=5.5m
+[101/312] scene0329_01  N=368,473  frames= 29  time=5.6m
+[102/312] scene0329_02  N=358,910  frames= 35  time=5.6m
+[103/312] scene0334_00  N=197,174  frames= 29  time=5.7m
+[104/312] scene0334_01  N=226,580  frames= 27  time=5.7m
+[105/312] scene0334_02  N=211,497  frames= 27  time=5.8m
+[106/312] scene0338_00  N=106,339  frames= 21  time=5.8m
+[107/312] scene0338_01  N=85,459  frames= 20  time=5.8m
+[108/312] scene0338_02  N=84,445  frames= 12  time=5.8m
+[109/312] scene0342_00  N=89,958  frames= 15  time=5.8m
+[110/312] scene0343_00  N=165,618  frames= 31  time=5.9m
+[111/312] scene0351_00  N=172,134  frames= 37  time=5.9m
+[112/312] scene0351_01  N=170,840  frames= 22  time=6.0m
+[113/312] scene0353_00  N=208,782  frames= 75  time=6.0m
+[114/312] scene0353_01  N=203,737  frames= 59  time=6.1m
+[115/312] scene0353_02  N=191,953  frames= 54  time=6.2m
+[116/312] scene0354_00  N=110,569  frames= 29  time=6.2m
+[117/312] scene0355_00  N=136,135  frames= 27  time=6.2m
+[118/312] scene0355_01  N=67,623  frames= 15  time=6.2m
+[119/312] scene0356_00  N=81,172  frames= 34  time=6.3m
+[120/312] scene0356_01  N=96,610  frames= 33  time=6.3m
+[121/312] scene0356_02  N=83,613  frames= 22  time=6.3m
+[122/312] scene0357_00  N=136,945  frames= 23  time=6.3m
+[123/312] scene0357_01  N=133,055  frames= 23  time=6.4m
+[124/312] scene0377_00  N=111,811  frames= 23  time=6.4m
+[125/312] scene0377_01  N=131,297  frames= 26  time=6.4m
+[126/312] scene0377_02  N=113,557  frames= 19  time=6.4m
+[127/312] scene0378_00  N=156,298  frames= 48  time=6.5m
+[128/312] scene0378_01  N=196,608  frames= 58  time=6.5m
+[129/312] scene0378_02  N=161,593  frames= 50  time=6.6m
+[130/312] scene0382_00  N=100,285  frames= 24  time=6.6m
+[131/312] scene0382_01  N=96,933  frames= 21  time=6.6m
+[132/312] scene0389_00  N=201,003  frames= 36  time=6.7m
+[133/312] scene0406_00  N=48,864  frames= 36  time=6.7m
+[134/312] scene0406_01  N=45,557  frames= 31  time=6.7m
+[135/312] scene0406_02  N=41,752  frames= 31  time=6.7m
+[136/312] scene0412_00  N=175,557  frames= 60  time=6.8m
+[137/312] scene0412_01  N=133,337  frames= 34  time=6.8m
+[138/312] scene0414_00  N=192,685  frames= 19  time=6.8m
+[139/312] scene0423_00  N=53,074  frames= 20  time=6.9m
+[140/312] scene0423_01  N=41,518  frames= 16  time=6.9m
+[141/312] scene0423_02  N=60,071  frames= 22  time=6.9m
+[142/312] scene0426_00  N=135,867  frames= 57  time=6.9m
+[143/312] scene0426_01  N=137,586  frames= 41  time=7.0m
+[144/312] scene0426_02  N=125,149  frames= 38  time=7.0m
+[145/312] scene0426_03  N=126,181  frames= 32  time=7.0m
+[146/312] scene0427_00  N=74,074  frames= 33  time=7.0m
+[147/312] scene0430_00  N=210,249  frames= 58  time=7.1m
+[148/312] scene0430_01  N=126,166  frames= 40  time=7.2m
+[149/312] scene0432_00  N=39,529  frames=  7  time=7.2m
+[150/312] scene0432_01  N=37,547  frames=  8  time=7.2m
+[151/312] scene0435_00  N=254,998  frames= 82  time=7.3m
+[152/312] scene0435_01  N=273,280  frames= 82  time=7.3m
+[153/312] scene0435_02  N=210,308  frames= 41  time=7.4m
+[154/312] scene0435_03  N=203,722  frames= 46  time=7.4m
+[155/312] scene0441_00  N=86,191  frames= 20  time=7.5m
+[156/312] scene0458_00  N=65,264  frames= 50  time=7.5m
+[157/312] scene0458_01  N=69,167  frames= 58  time=7.5m
+[158/312] scene0461_00  N=59,134  frames= 13  time=7.5m
+[159/312] scene0462_00  N=156,714  frames= 29  time=7.6m
+[160/312] scene0474_00  N=182,281  frames= 41  time=7.6m
+[161/312] scene0474_01  N=213,949  frames= 53  time=7.7m
+[162/312] scene0474_02  N=252,355  frames= 62  time=7.7m
+[163/312] scene0474_03  N=195,084  frames= 76  time=7.8m
+[164/312] scene0474_04  N=178,388  frames= 22  time=7.8m
+[165/312] scene0474_05  N=131,255  frames= 41  time=7.8m
+[166/312] scene0488_00  N=108,319  frames= 15  time=7.8m
+[167/312] scene0488_01  N=109,452  frames= 28  time=7.8m
+[168/312] scene0490_00  N=131,283  frames= 28  time=7.9m
+[169/312] scene0494_00  N=62,048  frames= 18  time=7.9m
+[170/312] scene0496_00  N=192,962  frames= 29  time=7.9m
+[171/312] scene0500_00  N=396,942  frames= 54  time=8.0m
+[172/312] scene0500_01  N=352,674  frames= 40  time=8.1m
+[173/312] scene0518_00  N=130,180  frames= 37  time=8.1m
+[174/312] scene0527_00  N=65,893  frames= 17  time=8.1m
+[175/312] scene0535_00  N=90,268  frames= 18  time=8.1m
+[176/312] scene0549_00  N=161,973  frames= 21  time=8.2m
+[177/312] scene0549_01  N=200,947  frames= 30  time=8.2m
+[178/312] scene0550_00  N=127,677  frames= 98  time=8.2m
+[179/312] scene0552_00  N=123,103  frames= 23  time=8.3m
+[180/312] scene0552_01  N=91,978  frames= 16  time=8.3m
+[181/312] scene0553_00  N=62,854  frames= 38  time=8.3m
+[182/312] scene0553_01  N=61,388  frames= 36  time=8.3m
+[183/312] scene0553_02  N=67,632  frames= 39  time=8.3m
+[184/312] scene0558_00  N=92,953  frames= 18  time=8.4m
+[185/312] scene0558_01  N=141,342  frames= 39  time=8.4m
+[186/312] scene0558_02  N=173,904  frames= 42  time=8.4m
+[187/312] scene0559_00  N=89,796  frames= 15  time=8.4m
+[188/312] scene0559_01  N=81,654  frames= 12  time=8.4m
+[189/312] scene0559_02  N=118,005  frames= 18  time=8.5m
+[190/312] scene0565_00  N=167,558  frames= 27  time=8.5m
+[191/312] scene0568_00  N=232,453  frames= 42  time=8.5m
+[192/312] scene0568_01  N=239,388  frames= 34  time=8.6m
+[193/312] scene0568_02  N=232,577  frames= 36  time=8.6m
+[194/312] scene0574_00  N=55,521  frames= 26  time=8.6m
+[195/312] scene0574_01  N=53,641  frames= 43  time=8.6m
+[196/312] scene0574_02  N=62,475  frames= 40  time=8.6m
+[197/312] scene0575_00  N=194,207  frames= 74  time=8.7m
+[198/312] scene0575_01  N=201,935  frames= 77  time=8.8m
+[199/312] scene0575_02  N=202,882  frames= 76  time=9.0m
+[200/312] scene0578_00  N=147,607  frames= 38  time=9.1m
+[201/312] scene0578_01  N=114,840  frames= 30  time=9.2m
+[202/312] scene0578_02  N=128,553  frames= 30  time=9.2m
+[203/312] scene0580_00  N=158,047  frames=120  time=9.4m
+[204/312] scene0580_01  N=165,009  frames= 95  time=9.4m
+[205/312] scene0583_00  N=146,782  frames= 49  time=9.5m
+[206/312] scene0583_01  N=98,239  frames= 40  time=9.5m
+[207/312] scene0583_02  N=89,810  frames= 42  time=9.5m
+[208/312] scene0591_00  N=175,600  frames= 44  time=9.6m
+[209/312] scene0591_01  N=190,792  frames= 44  time=9.7m
+[210/312] scene0591_02  N=187,656  frames= 59  time=9.7m
+[211/312] scene0593_00  N=211,902  frames= 58  time=9.8m
+[212/312] scene0593_01  N=179,252  frames= 31  time=9.8m
+[213/312] scene0595_00  N=142,330  frames= 19  time=9.8m
+[214/312] scene0598_00  N=145,562  frames= 25  time=9.8m
+[215/312] scene0598_01  N=91,924  frames= 22  time=9.9m
+[216/312] scene0598_02  N=176,139  frames= 41  time=9.9m
+[217/312] scene0599_00  N=141,933  frames= 48  time=9.9m
+[218/312] scene0599_01  N=149,922  frames= 57  time=10.0m
+[219/312] scene0599_02  N=122,711  frames= 62  time=10.1m
+[220/312] scene0606_00  N=164,401  frames= 63  time=10.1m
+[221/312] scene0606_01  N=152,050  frames= 71  time=10.2m
+[222/312] scene0606_02  N=167,932  frames= 64  time=10.2m
+[223/312] scene0607_00  N=113,156  frames= 25  time=10.3m
+[224/312] scene0607_01  N=78,387  frames= 15  time=10.3m
+[225/312] scene0608_00  N=186,579  frames= 85  time=10.3m
+[226/312] scene0608_01  N=191,107  frames= 72  time=10.4m
+[227/312] scene0608_02  N=235,030  frames= 74  time=10.5m
+[228/312] scene0609_00  N=78,836  frames= 28  time=10.5m
+[229/312] scene0609_01  N=115,550  frames= 28  time=10.5m
+[230/312] scene0609_02  N=134,987  frames= 43  time=10.6m
+[231/312] scene0609_03  N=69,895  frames= 18  time=10.6m
+[232/312] scene0616_00  N=310,248  frames= 75  time=10.7m
+[233/312] scene0616_01  N=297,626  frames= 84  time=10.8m
+[234/312] scene0618_00  N=232,740  frames= 23  time=10.8m
+[235/312] scene0621_00  N=250,821  frames= 67  time=10.8m
+[236/312] scene0629_00  N=255,083  frames= 69  time=10.9m
+[237/312] scene0629_01  N=244,962  frames= 67  time=11.0m
+[238/312] scene0629_02  N=225,983  frames= 41  time=11.0m
+[239/312] scene0633_00  N=101,007  frames= 40  time=11.1m
+[240/312] scene0633_01  N=99,171  frames= 36  time=11.1m
+[241/312] scene0643_00  N=167,360  frames= 49  time=11.2m
+[242/312] scene0644_00  N=299,472  frames= 51  time=11.2m
+[243/312] scene0645_00  N=352,477  frames=113  time=11.4m
+[244/312] scene0645_01  N=330,321  frames=131  time=11.5m
+[245/312] scene0645_02  N=269,529  frames= 73  time=11.6m
+[246/312] scene0647_00  N=196,185  frames= 28  time=11.6m
+[247/312] scene0647_01  N=194,360  frames= 30  time=11.7m
+[248/312] scene0648_00  N=167,915  frames=104  time=11.8m
+[249/312] scene0648_01  N=172,602  frames= 97  time=11.9m
+[250/312] scene0651_00  N=88,450  frames= 26  time=11.9m
+[251/312] scene0651_01  N=79,213  frames= 22  time=11.9m
+[252/312] scene0651_02  N=124,048  frames= 22  time=11.9m
+[253/312] scene0652_00  N=100,286  frames= 36  time=11.9m
+[254/312] scene0653_00  N=284,951  frames= 97  time=12.1m
+[255/312] scene0653_01  N=331,565  frames=120  time=12.3m
+[256/312] scene0655_00  N=139,138  frames= 16  time=12.3m
+[257/312] scene0655_01  N=159,475  frames= 24  time=12.3m
+[258/312] scene0655_02  N=133,857  frames= 14  time=12.3m
+[259/312] scene0658_00  N=129,951  frames= 14  time=12.3m
+[260/312] scene0660_00  N=110,960  frames= 26  time=12.4m
+[261/312] scene0663_00  N=184,428  frames= 74  time=12.4m
+[262/312] scene0663_01  N=258,402  frames= 86  time=12.5m
+[263/312] scene0663_02  N=48,076  frames= 72  time=12.6m
+[264/312] scene0664_00  N=44,585  frames= 36  time=12.6m
+[265/312] scene0664_01  N=45,436  frames= 35  time=12.6m
+[266/312] scene0664_02  N=46,804  frames= 32  time=12.6m
+[267/312] scene0665_00  N=252,726  frames= 26  time=12.7m
+[268/312] scene0665_01  N=200,688  frames= 21  time=12.7m
+[269/312] scene0670_00  N=176,038  frames= 76  time=12.8m
+[270/312] scene0670_01  N=256,524  frames= 89  time=12.9m
+[271/312] scene0671_00  N=81,469  frames= 20  time=12.9m
+[272/312] scene0671_01  N=51,187  frames= 16  time=12.9m
+[273/312] scene0678_00  N=364,811  frames= 62  time=13.0m
+[274/312] scene0678_01  N=377,683  frames= 59  time=13.1m
+[275/312] scene0678_02  N=328,973  frames= 58  time=13.2m
+[276/312] scene0684_00  N=41,364  frames= 22  time=13.2m
+[277/312] scene0684_01  N=39,474  frames= 13  time=13.2m
+[278/312] scene0685_00  N=132,720  frames= 49  time=13.2m
+[279/312] scene0685_01  N=138,130  frames= 47  time=13.3m
+[280/312] scene0685_02  N=222,253  frames= 75  time=13.3m
+[281/312] scene0686_00  N=89,776  frames= 39  time=13.3m
+[282/312] scene0686_01  N=91,616  frames= 33  time=13.4m
+[283/312] scene0686_02  N=84,543  frames= 32  time=13.4m
+[284/312] scene0689_00  N=122,129  frames= 21  time=13.4m
+[285/312] scene0690_00  N=106,050  frames= 23  time=13.4m
+[286/312] scene0690_01  N=109,935  frames= 20  time=13.4m
+[287/312] scene0693_00  N=41,327  frames= 44  time=13.5m
+[288/312] scene0693_01  N=47,986  frames= 45  time=13.5m
+[289/312] scene0693_02  N=47,996  frames= 41  time=13.5m
+[290/312] scene0695_00  N=133,418  frames= 43  time=13.6m
+[291/312] scene0695_01  N=143,776  frames= 47  time=13.6m
+[292/312] scene0695_02  N=157,025  frames= 51  time=13.7m
+[293/312] scene0695_03  N=205,565  frames= 70  time=13.7m
+[294/312] scene0696_00  N=231,067  frames= 33  time=13.8m
+[295/312] scene0696_01  N=288,139  frames= 48  time=13.9m
+[296/312] scene0696_02  N=305,916  frames= 40  time=13.9m
+[297/312] scene0697_00  N=139,300  frames= 71  time=14.0m
+[298/312] scene0697_01  N=146,820  frames= 77  time=14.0m
+[299/312] scene0697_02  N=166,855  frames= 73  time=14.1m
+[300/312] scene0697_03  N=165,912  frames= 68  time=14.2m
+[301/312] scene0699_00  N=153,041  frames= 54  time=14.2m
+[302/312] scene0700_00  N=167,755  frames=114  time=14.4m
+[303/312] scene0700_01  N=153,877  frames=104  time=14.6m
+[304/312] scene0700_02  N=148,642  frames= 92  time=14.8m
+[305/312] scene0701_00  N=73,550  frames= 26  time=14.8m
+[306/312] scene0701_01  N=77,206  frames= 27  time=14.9m
+[307/312] scene0701_02  N=110,945  frames= 32  time=14.9m
+[308/312] scene0702_00  N=54,769  frames= 21  time=14.9m
+[309/312] scene0702_01  N=56,603  frames= 14  time=14.9m
+[310/312] scene0702_02  N=32,788  frames= 15  time=14.9m
+[311/312] scene0704_00  N=183,029  frames= 61  time=15.0m
+[312/312] scene0704_01  N=149,982  frames= 45  time=15.0m
+
+========================================================================================
+METRICS @ TAU = 0.5
+========================================================================================
+dense        base  46.93 | novel  23.78 | HM  31.56
+original     base  46.44 | novel  26.42 | HM  33.68
+zbuf_2cm     base  46.43 | novel  26.43 | HM  33.68
+zbuf_5cm     base  46.44 | novel  26.43 | HM  33.69
+zbuf_10cm    base  46.44 | novel  26.43 | HM  33.69
+
+========================================================================================
+VISIBILITY DIAGNOSTICS
+========================================================================================
+frustum point-view observations : 349,365,689
+z-buffer eps=0.02 m : visible=337,741,288  occluded/removed=  3.33%
+z-buffer eps=0.05 m : visible=340,450,727  occluded/removed=  2.55%
+z-buffer eps=0.10 m : visible=342,347,151  occluded/removed=  2.01%
+
+Evaluable point coverage:
+original     any-SAM3= 26.53%  tau-pass=  7.96%
+zbuf_2cm     any-SAM3= 26.17%  tau-pass=  8.03%
+zbuf_5cm     any-SAM3= 26.25%  tau-pass=  8.01%
+zbuf_10cm    any-SAM3= 26.29%  tau-pass=  8.00%
+
+========================================================================================
+runtime min: 15.00
+========================================================================================

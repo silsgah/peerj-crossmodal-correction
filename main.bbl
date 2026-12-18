@@ -1,0 +1,325 @@
+\begin{thebibliography}{}
+
+\bibitem[Alayrac et~al., 2022]{flamingo}
+Alayrac, J.-B., Donahue, J., Luc, P., Miech, A., Barr, I., Hasson, Y., Lenc,
+  K., Mensch, A., Millican, K., Reynolds, M., et~al. (2022).
+\newblock Flamingo: a visual language model for few-shot learning.
+\newblock In {\em Advances in Neural Information Processing Systems}.
+
+\bibitem[An et~al., 2025a]{an2025gfsvl}
+An, Z., Sun, G., Liu, Y., Li, R., Han, J., Konukoglu, E., and Belongie, S.
+  (2025a).
+\newblock Generalized few-shot {3D} point cloud segmentation with
+  vision-language model.
+\newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition}, pages 16997--17007.
+
+\bibitem[An et~al., 2025b]{mmfspcs}
+An, Z., Sun, G., Liu, Y., Li, R., Wu, M., Cheng, M.-M., Konukoglu, E., and
+  Belongie, S. (2025b).
+\newblock Multimodality helps few-shot {3D} point cloud semantic segmentation.
+\newblock In {\em International Conference on Learning Representations}.
+
+\bibitem[An et~al., 2024]{coseg}
+An, Z., Sun, G., Liu, Y., Liu, F., Wu, Z., Wang, D., Van~Gool, L., and
+  Belongie, S. (2024).
+\newblock Rethinking few-shot {3D} point cloud semantic segmentation.
+\newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition}.
+
+\bibitem[Carion et~al., 2025]{carion2025sam3}
+Carion, N., Gustafson, L., Hu, Y.-T., Debnath, S., Hu, R., Suris, D., Ryali,
+  C., Alwala, K.~V., Khedr, H., Huang, A., et~al. (2025).
+\newblock {SAM} 3: Segment anything with concepts.
+\newblock {\em arXiv preprint arXiv:2511.16719}.
+
+\bibitem[Chen et~al., 2023]{clip2scene}
+Chen, R., Liu, Y., Kong, L., Zhu, X., Ma, Y., Li, Y., Hou, Y., Qiao, Y., and
+  Wang, W. (2023).
+\newblock {CLIP2Scene}: Towards label-efficient {3D} scene understanding by
+  {CLIP}.
+\newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition}.
+
+\bibitem[Chen et~al., 2020]{pointmixup}
+Chen, Y., Hu, V.~T., Gavves, E., Mensink, T., Mettes, P., Yang, P., and Snoek,
+  C.~G. (2020).
+\newblock {PointMixup}: Augmentation for point clouds.
+\newblock In {\em European Conference on Computer Vision}.
+
+\bibitem[Dai et~al., 2017]{scannet}
+Dai, A., Chang, A.~X., Savva, M., Halber, M., Funkhouser, T., and Nie{\ss}ner,
+  M. (2017).
+\newblock {ScanNet}: Richly-annotated {3D} reconstructions of indoor scenes.
+\newblock In {\em Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition}.
+
+\bibitem[Ding et~al., 2023]{ding2023pla}
+Ding, R., Yang, J., Xue, C., Zhang, W., Bai, S., and Qi, X. (2023).
+\newblock {PLA}: Language-driven open-vocabulary {3D} scene understanding.
+\newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition}, pages 7010--7019.
+
+\bibitem[Ding et~al., 2024]{lowis3d}
+Ding, R., Yang, J., Xue, C., Zhang, W., Bai, S., and Qi, X. (2024).
+\newblock {Lowis3D}: Language-driven open-world instance-level {3D} scene
+  understanding.
+\newblock {\em IEEE Transactions on Pattern Analysis and Machine Intelligence}.
+
+\bibitem[Ghiasi et~al., 2022]{openseg}
+Ghiasi, G., Gu, X., Cui, Y., and Lin, T.-Y. (2022).
+\newblock Scaling open-vocabulary image segmentation with image-level labels.
+\newblock In {\em European Conference on Computer Vision}.
+
+\bibitem[He et~al., 2024]{unimov3d}
+He, Q., Peng, J., Jiang, Z., Wu, K., Ji, X., Zhang, J., Wang, Y., Wang, C.,
+  Chen, M., and Wu, Y. (2024).
+\newblock {UniM-OV3D}: Uni-modality open-vocabulary {3D} scene understanding
+  with fine-grained feature representation.
+\newblock In {\em International Joint Conference on Artificial Intelligence}.
+
+\bibitem[Huang et~al., 2023]{clip2point}
+Huang, T., Dong, B., Yang, Y., Huang, X., Lau, R.~W., Ouyang, W., and Zuo, W.
+  (2023).
+\newblock {CLIP2Point}: Transfer {CLIP} to point cloud classification with
+  image-depth pre-training.
+\newblock In {\em Proceedings of the IEEE/CVF International Conference on
+  Computer Vision}.
+
+\bibitem[Huang et~al., 2024]{huang2024openins3d}
+Huang, Z., Wu, X., Chen, X., Zhao, H., Zhu, L., and Lasenby, J. (2024).
+\newblock {OpenIns3D}: Snap and lookup for {3D} open-vocabulary instance
+  segmentation.
+\newblock In {\em European Conference on Computer Vision}.
+
+\bibitem[Jatavallabhula et~al., 2023]{conceptfusion}
+Jatavallabhula, K.~M., Kuwajerwala, A., Gu, Q., Omama, M., Chen, T., Maalouf,
+  A., Li, S., Iyer, G., Saryazdi, S., Keetha, N., Tewari, A., et~al. (2023).
+\newblock {ConceptFusion}: Open-set multimodal {3D} mapping.
+\newblock In {\em Robotics: Science and Systems}.
+
+\bibitem[Jiang et~al., 2024]{ovfm3d}
+Jiang, L., Shi, S., and Schiele, B. (2024).
+\newblock Open-vocabulary {3D} semantic segmentation with foundation models.
+\newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition}.
+
+\bibitem[Kirillov et~al., 2023]{kirillov2023sam}
+Kirillov, A., Mintun, E., Ravi, N., Mao, H., Rolland, C., Gustafson, L., Xiao,
+  T., Whitehead, S., Berg, A.~C., Lo, W.-Y., Doll{\'a}r, P., and Girshick, R.
+  (2023).
+\newblock Segment anything.
+\newblock In {\em Proceedings of the IEEE/CVF International Conference on
+  Computer Vision}, pages 4015--4026.
+
+\bibitem[Lee et~al., 2025a]{mosaic3d}
+Lee, J., Park, C., Choe, J., Wang, Y.-C.~F., Kautz, J., Cho, M., and Choy, C.
+  (2025a).
+\newblock {Mosaic3D}: Foundation dataset and model for open-vocabulary {3D}
+  segmentation.
+\newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition}.
+
+\bibitem[Lee et~al., 2025b]{sole}
+Lee, S., Zhao, Y., and Lee, G.~H. (2025b).
+\newblock Segment any {3D} object with language.
+\newblock In {\em International Conference on Learning Representations}.
+
+\bibitem[Li et~al., 2022a]{lseg}
+Li, B., Weinberger, K.~Q., Belongie, S., Koltun, V., and Ranftl, R. (2022a).
+\newblock Language-driven semantic segmentation.
+\newblock In {\em International Conference on Learning Representations}.
+
+\bibitem[Li et~al., 2022b]{li2022grounded}
+Li, L.~H., Zhang, P., Zhang, H., Yang, J., Li, C., Zhong, Y., Wang, L., Yuan,
+  L., Zhang, L., Hwang, J.-N., et~al. (2022b).
+\newblock Grounded language-image pre-training.
+\newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition}, pages 10965--10975.
+
+\bibitem[Li et~al., 2024]{li2024dense}
+Li, R., Zhang, Z., He, C., Ma, Z., Patel, V.~M., and Zhang, L. (2024).
+\newblock Dense multimodal alignment for open-vocabulary {3D} scene
+  understanding.
+\newblock In {\em European Conference on Computer Vision}, pages 416--434.
+
+\bibitem[Liu et~al., 2024]{liu2024groundingdino}
+Liu, S., Zeng, Z., Ren, T., Li, F., Zhang, H., Yang, J., Jiang, Q., Li, C.,
+  Yang, J., Su, H., Zhu, J., and Zhang, L. (2024).
+\newblock {Grounding DINO}: Marrying {DINO} with grounded pre-training for
+  open-set object detection.
+\newblock In {\em European Conference on Computer Vision}.
+
+\bibitem[Nekrasov et~al., 2021]{mix3d}
+Nekrasov, A., Schult, J., Litany, O., Leibe, B., and Engelmann, F. (2021).
+\newblock {Mix3D}: Out-of-context data augmentation for {3D} scenes.
+\newblock In {\em International Conference on 3D Vision}.
+
+\bibitem[Ning et~al., 2023]{queryguided}
+Ning, Z., Tian, Z., Lu, G., and Pei, W. (2023).
+\newblock Boosting few-shot {3D} point cloud segmentation via query-guided
+  enhancement.
+\newblock In {\em Proceedings of the ACM International Conference on
+  Multimedia}.
+
+\bibitem[Peng et~al., 2023a]{peng2023openscene}
+Peng, S., Genova, K., Jiang, C., Tagliasacchi, A., Pollefeys, M., and
+  Funkhouser, T. (2023a).
+\newblock {OpenScene}: {3D} scene understanding with open vocabularies.
+\newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition}, pages 815--824.
+
+\bibitem[Peng et~al., 2023b]{kosmos2}
+Peng, Z., Wang, W., Dong, L., Hao, Y., Huang, S., Ma, S., and Wei, F. (2023b).
+\newblock {Kosmos-2}: Grounding multimodal large language models to the world.
+\newblock {\em arXiv preprint arXiv:2306.14824}.
+
+\bibitem[Radford et~al., 2021]{radford2021clip}
+Radford, A., Kim, J.~W., Hallacy, C., Ramesh, A., Goh, G., Agarwal, S., Sastry,
+  G., Askell, A., Mishkin, P., Clark, J., Krueger, G., and Sutskever, I.
+  (2021).
+\newblock Learning transferable visual models from natural language
+  supervision.
+\newblock In {\em Proceedings of the International Conference on Machine
+  Learning}, pages 8748--8763.
+
+\bibitem[Ravi et~al., 2025]{ravi2025sam2}
+Ravi, N., Gabeur, V., Hu, Y.-T., Hu, R., Ryali, C., Ma, T., Khedr, H.,
+  R{\"a}dle, R., Rolland, C., Gustafson, L., Mintun, E., Pan, J., Alwala,
+  K.~V., Carion, N., Wu, C.-Y., Girshick, R., Doll{\'a}r, P., and
+  Feichtenhofer, C. (2025).
+\newblock {SAM} 2: Segment anything in images and videos.
+\newblock In {\em International Conference on Learning Representations}.
+
+\bibitem[Rozenberszki et~al., 2022]{scannet200}
+Rozenberszki, D., Litany, O., and Dai, A. (2022).
+\newblock Language-grounded indoor {3D} semantic segmentation in the wild.
+\newblock In {\em European Conference on Computer Vision}.
+
+\bibitem[Snell et~al., 2017]{protonet}
+Snell, J., Swersky, K., and Zemel, R.~S. (2017).
+\newblock Prototypical networks for few-shot learning.
+\newblock In {\em Advances in Neural Information Processing Systems}.
+
+\bibitem[Sun et~al., 2026]{sun2026cags}
+Sun, W., Li, Y., and Jiao, J. (2026).
+\newblock {CAGS}: Open-vocabulary {3D} scene understanding with context-aware
+  {Gaussian} splatting.
+\newblock {\em Image and Vision Computing}, 165:105830.
+
+\bibitem[Tai et~al., 2024]{ovsam3d}
+Tai, H., He, Q., Zhang, J., Qian, Y., Zhang, Z., Hu, X., Li, X., Wang, Y., and
+  Liu, Y. (2024).
+\newblock Open-vocabulary {SAM3D}: Towards training-free open-vocabulary {3D}
+  scene understanding.
+\newblock {\em arXiv preprint arXiv:2405.15580}.
+
+\bibitem[Takmaz et~al., 2023]{openmask3d}
+Takmaz, A., Fedele, E., Sumner, R.~W., Pollefeys, M., Tombari, F., and
+  Engelmann, F. (2023).
+\newblock {OpenMask3D}: Open-vocabulary {3D} instance segmentation.
+\newblock In {\em Advances in Neural Information Processing Systems}.
+
+\bibitem[Tsai et~al., 2024]{pseudoembed}
+Tsai, C.-J., Chen, H.-T., and Liu, T.-L. (2024).
+\newblock Pseudo-embedding for generalized few-shot {3D} segmentation.
+\newblock In {\em European Conference on Computer Vision}.
+
+\bibitem[Wang et~al., 2026]{wang2026topoproto}
+Wang, Q., Li, N., Xie, J., Wang, X., Liu, W., and Mai, Z. (2026).
+\newblock Topology-enhanced prototypes with geometric self-adaptation for
+  few-shot {3D} point cloud semantic segmentation.
+\newblock {\em Image and Vision Computing}, 170:105979.
+
+\bibitem[Wang et~al., 2025]{wang2025mpec}
+Wang, Y., Jia, B., Zhu, Z., and Huang, S. (2025).
+\newblock Masked point-entity contrast for open-vocabulary {3D} scene
+  understanding.
+\newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition}, pages 14125--14136.
+
+\bibitem[Wu et~al., 2024]{ptv3}
+Wu, X., Jiang, L., Wang, P.-S., Liu, Z., Liu, X., Qiao, Y., Ouyang, W., He, T.,
+  and Zhao, H. (2024).
+\newblock Point transformer {V3}: Simpler, faster, stronger.
+\newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition}.
+
+\bibitem[Xu et~al., 2023]{gw}
+Xu, Y., Hu, C., Zhao, N., and Lee, G.~H. (2023).
+\newblock Generalized few-shot point cloud segmentation via geometric words.
+\newblock In {\em Proceedings of the IEEE/CVF International Conference on
+  Computer Vision}.
+
+\bibitem[Xu et~al., 2026]{xu2026fessnet}
+Xu, Y., Jiang, X., Wu, W., and Xie, Z. (2026).
+\newblock {FESSNet}: Boosting few-shot point cloud semantic segmentation with
+  feature-enhanced self-support network.
+\newblock {\em Computer Vision and Image Understanding}, 268:104774.
+
+\bibitem[Yang et~al., 2024]{yang2024regionplc}
+Yang, J., Ding, R., Deng, W., Wang, Z., and Qi, X. (2024).
+\newblock {RegionPLC}: Regional point-language contrastive learning for
+  open-world {3D} scene understanding.
+\newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition}, pages 19823--19832.
+
+\bibitem[Yao et~al., 2022]{detclip}
+Yao, L., Han, J., Wen, Y., Liang, X., Xu, D., Zhang, W., Li, Z., Xu, C., and
+  Xu, H. (2022).
+\newblock {DetCLIP}: Dictionary-enriched visual-concept paralleled pre-training
+  for open-world detection.
+\newblock In {\em Advances in Neural Information Processing Systems}.
+
+\bibitem[Yeshwanth et~al., 2023]{scannetpp}
+Yeshwanth, C., Liu, Y.-C., Nie{\ss}ner, M., and Dai, A. (2023).
+\newblock {ScanNet++}: A high-fidelity dataset of {3D} indoor scenes.
+\newblock In {\em Proceedings of the IEEE/CVF International Conference on
+  Computer Vision}.
+
+\bibitem[Zhang et~al., 2023]{clipfo3d}
+Zhang, J., Dong, R., and Ma, K. (2023).
+\newblock {CLIP-FO3D}: Learning free open-world {3D} scene representations from
+  {2D} dense {CLIP}.
+\newblock In {\em Proceedings of the IEEE/CVF International Conference on
+  Computer Vision Workshops}.
+
+\bibitem[Zhang et~al., 2026]{zhang2026geoopen3d}
+Zhang, S., Li, Z., Ou, J., Wang, T., Shi, Z., and Zhao, W. (2026).
+\newblock {GeoOpen3D}: Geometry-guided training-free open-vocabulary {3D}
+  segmentation via visual foundation models.
+\newblock {\em The International Archives of the Photogrammetry, Remote Sensing
+  and Spatial Information Sciences}, XLIX-B2-2026:1335--1343.
+
+\bibitem[Zhao et~al., 2021]{attmpti}
+Zhao, N., Chua, T.-S., and Lee, G.~H. (2021).
+\newblock Few-shot {3D} point cloud semantic segmentation.
+\newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition}.
+
+\bibitem[Zhao et~al., 2026]{zhao2026hop3d}
+Zhao, Y., Zhao, F., Zhang, Z., Wu, S., Lin, Y., and Li, Y. (2026).
+\newblock Learning hierarchical orthogonal prototypes for generalized few-shot
+  {3D} point cloud segmentation.
+\newblock {\em arXiv preprint arXiv:2603.19788}.
+
+\bibitem[Zhou et~al., 2022a]{maskclip}
+Zhou, C., Loy, C.~C., and Dai, B. (2022a).
+\newblock Extract free dense labels from {CLIP}.
+\newblock In {\em European Conference on Computer Vision}.
+
+\bibitem[Zhou et~al., 2022b]{detic}
+Zhou, X., Girdhar, R., Joulin, A., Kr{\"a}henb{\"u}hl, P., and Misra, I.
+  (2022b).
+\newblock Detecting twenty-thousand classes using image-level supervision.
+\newblock In {\em European Conference on Computer Vision}.
+
+\bibitem[Zhu et~al., 2024]{notimetotrain}
+Zhu, X., Zhang, R., He, B., Guo, Z., Liu, J., Xiao, H., Fu, C., Dong, H., and
+  Gao, P. (2024).
+\newblock No time to train: Empowering non-parametric networks for few-shot
+  {3D} scene segmentation.
+\newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition}.
+
+\end{thebibliography}

@@ -1,0 +1,395 @@
+% References for "Reliable Cross-Modal Correction of Frozen Foundation Models
+% for Training-Free Open-Vocabulary 3D Segmentation" — IVC submission.
+% Merged from IVC draft and ACCV main.bib.
+
+% ========== Core baselines / benchmark ==========
+
+@inproceedings{peng2023openscene,
+  author    = {Peng, Songyou and Genova, Kyle and Jiang, Chiyu and Tagliasacchi, Andrea and Pollefeys, Marc and Funkhouser, Thomas},
+  title     = {{OpenScene}: {3D} Scene Understanding with Open Vocabularies},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  pages     = {815--824},
+  year      = {2023},
+}
+
+@inproceedings{ding2023pla,
+  author    = {Ding, Runyu and Yang, Jihan and Xue, Chuhui and Zhang, Wenqing and Bai, Song and Qi, Xiaojuan},
+  title     = {{PLA}: Language-Driven Open-Vocabulary {3D} Scene Understanding},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  pages     = {7010--7019},
+  year      = {2023},
+}
+
+@inproceedings{yang2024regionplc,
+  author    = {Yang, Jihan and Ding, Runyu and Deng, Weipeng and Wang, Zhe and Qi, Xiaojuan},
+  title     = {{RegionPLC}: Regional Point-Language Contrastive Learning for Open-World {3D} Scene Understanding},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  pages     = {19823--19832},
+  year      = {2024},
+}
+
+@inproceedings{huang2024openins3d,
+  author    = {Huang, Zhening and Wu, Xiaoyang and Chen, Xi and Zhao, Hengshuang and Zhu, Lei and Lasenby, Joan},
+  title     = {{OpenIns3D}: Snap and Lookup for {3D} Open-Vocabulary Instance Segmentation},
+  booktitle = {European Conference on Computer Vision},
+  year      = {2024},
+}
+
+@inproceedings{an2025gfsvl,
+  author    = {An, Zhaochong and Sun, Guolei and Liu, Yun and Li, Runjia and Han, Junlin and Konukoglu, Ender and Belongie, Serge},
+  title     = {Generalized Few-Shot {3D} Point Cloud Segmentation with Vision-Language Model},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  pages     = {16997--17007},
+  year      = {2025},
+}
+
+@article{zhao2026hop3d,
+  author    = {Zhao, Yifei and Zhao, Fanyu and Zhang, Zhongyuan and Wu, Shengtang and Lin, Yixuan and Li, Yinsheng},
+  title     = {Learning Hierarchical Orthogonal Prototypes for Generalized Few-Shot {3D} Point Cloud Segmentation},
+  journal   = {arXiv preprint arXiv:2603.19788},
+  year      = {2026},
+}
+
+% ========== Promptable segmentation lineage ==========
+
+@inproceedings{ravi2025sam2,
+  author    = {Ravi, Nikhila and Gabeur, Valentin and Hu, Yuan-Ting and Hu, Ronghang and Ryali, Chaitanya and Ma, Tengyu and Khedr, Haitham and R{\"a}dle, Roman and Rolland, Chloe and Gustafson, Laura and Mintun, Eric and Pan, Junting and Alwala, Kalyan Vasudev and Carion, Nicolas and Wu, Chao-Yuan and Girshick, Ross and Doll{\'a}r, Piotr and Feichtenhofer, Christoph},
+  title     = {{SAM} 2: Segment Anything in Images and Videos},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2025},
+}
+
+@inproceedings{liu2024groundingdino,
+  author    = {Liu, Shilong and Zeng, Zhaoyang and Ren, Tianhe and Li, Feng and Zhang, Hao and Yang, Jie and Jiang, Qing and Li, Chunyuan and Yang, Jianwei and Su, Hang and Zhu, Jun and Zhang, Lei},
+  title     = {{Grounding DINO}: Marrying {DINO} with Grounded Pre-Training for Open-Set Object Detection},
+  booktitle = {European Conference on Computer Vision},
+  year      = {2024},
+}
+
+@article{carion2025sam3,
+  author    = {Carion, Nicolas and Gustafson, Laura and Hu, Yuan-Ting and Debnath, Shoubhik and Hu, Ronghang and Suris, Didac and Ryali, Chaitanya and Alwala, Kalyan Vasudev and Khedr, Haitham and Huang, Andrew and others},
+  title     = {{SAM} 3: Segment Anything with Concepts},
+  journal   = {arXiv preprint arXiv:2511.16719},
+  year      = {2025},
+}
+
+@inproceedings{kirillov2023sam,
+  author    = {Kirillov, Alexander and Mintun, Eric and Ravi, Nikhila and Mao, Hanzi and Rolland, Chloe and Gustafson, Laura and Xiao, Tete and Whitehead, Spencer and Berg, Alexander C. and Lo, Wan-Yen and Doll{\'a}r, Piotr and Girshick, Ross},
+  title     = {Segment Anything},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision},
+  pages     = {4015--4026},
+  year      = {2023},
+}
+
+% ========== IVC-relevant recent work ==========
+
+@article{zhang2026geoopen3d,
+  author  = {Zhang, Shuai and Li, Zhuoxiao and Ou, Jing and Wang, Tengxi and Shi, Zhecheng and Zhao, Wufan},
+  title   = {{GeoOpen3D}: Geometry-guided Training-free Open-vocabulary {3D} Segmentation via Visual Foundation Models},
+  journal = {The International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences},
+  volume  = {XLIX-B2-2026},
+  pages   = {1335--1343},
+  year    = {2026},
+  doi     = {10.5194/isprs-archives-XLIX-B2-2026-1335-2026},
+}
+
+@article{sun2026cags,
+  author    = {Sun, Wangjie and Li, Yiming and Jiao, Jianbin},
+  title     = {{CAGS}: Open-Vocabulary {3D} Scene Understanding with Context-Aware {Gaussian} Splatting},
+  journal   = {Image and Vision Computing},
+  volume    = {165},
+  pages     = {105830},
+  year      = {2026},
+  doi       = {10.1016/j.imavis.2025.105830},
+}
+
+@article{wang2026topoproto,
+  author    = {Wang, Qiang and Li, Ning and Xie, Jin and Wang, Xing and Liu, Wei and Mai, Zhaoyi},
+  title     = {Topology-Enhanced Prototypes with Geometric Self-Adaptation for Few-Shot {3D} Point Cloud Semantic Segmentation},
+  journal   = {Image and Vision Computing},
+  volume    = {170},
+  pages     = {105979},
+  year      = {2026},
+  doi       = {10.1016/j.imavis.2026.105979},
+}
+
+@article{xu2026fessnet,
+  author    = {Xu, Yanzhao and Jiang, Xiang and Wu, Weibao and Xie, Zhonghai},
+  title     = {{FESSNet}: Boosting Few-Shot Point Cloud Semantic Segmentation with Feature-Enhanced Self-Support Network},
+  journal   = {Computer Vision and Image Understanding},
+  volume    = {268},
+  pages     = {104774},
+  year      = {2026},
+  doi       = {10.1016/j.cviu.2026.104774},
+}
+
+% ========== Vision-language foundation models ==========
+
+@inproceedings{radford2021clip,
+  author    = {Radford, Alec and Kim, Jong Wook and Hallacy, Chris and Ramesh, Aditya and Goh, Gabriel and Agarwal, Sandhini and Sastry, Girish and Askell, Amanda and Mishkin, Pamela and Clark, Jack and Krueger, Gretchen and Sutskever, Ilya},
+  title     = {Learning Transferable Visual Models from Natural Language Supervision},
+  booktitle = {Proceedings of the International Conference on Machine Learning},
+  pages     = {8748--8763},
+  year      = {2021},
+}
+
+@inproceedings{flamingo,
+  author    = {Alayrac, Jean-Baptiste and Donahue, Jeff and Luc, Pauline and Miech, Antoine and Barr, Iain and Hasson, Yana and Lenc, Karel and Mensch, Arthur and Millican, Katherine and Reynolds, Malcolm and others},
+  title     = {Flamingo: a Visual Language Model for Few-Shot Learning},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2022},
+}
+
+@article{kosmos2,
+  author    = {Peng, Zhiliang and Wang, Wenhui and Dong, Li and Hao, Yaru and Huang, Shaohan and Ma, Shuming and Wei, Furu},
+  title     = {{Kosmos-2}: Grounding Multimodal Large Language Models to the World},
+  journal   = {arXiv preprint arXiv:2306.14824},
+  year      = {2023},
+}
+
+% ========== Datasets ==========
+
+@inproceedings{scannet200,
+  author    = {Rozenberszki, David and Litany, Or and Dai, Angela},
+  title     = {Language-Grounded Indoor {3D} Semantic Segmentation in the Wild},
+  booktitle = {European Conference on Computer Vision},
+  year      = {2022},
+}
+
+@inproceedings{scannet,
+  author    = {Dai, Angela and Chang, Angel X. and Savva, Manolis and Halber, Maciej and Funkhouser, Thomas and Nie{\ss}ner, Matthias},
+  title     = {{ScanNet}: Richly-Annotated {3D} Reconstructions of Indoor Scenes},
+  booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition},
+  year      = {2017},
+}
+
+@inproceedings{scannetpp,
+  author    = {Yeshwanth, Chandan and Liu, Yueh-Cheng and Nie{\ss}ner, Matthias and Dai, Angela},
+  title     = {{ScanNet++}: A High-Fidelity Dataset of {3D} Indoor Scenes},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision},
+  year      = {2023},
+}
+
+% ========== Few-shot and generalized few-shot 3D segmentation ==========
+
+@inproceedings{attmpti,
+  author    = {Zhao, Na and Chua, Tat-Seng and Lee, Gim Hee},
+  title     = {Few-shot {3D} Point Cloud Semantic Segmentation},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  year      = {2021},
+}
+
+@inproceedings{coseg,
+  author    = {An, Zhaochong and Sun, Guolei and Liu, Yun and Liu, Fayao and Wu, Zongwei and Wang, Dan and Van Gool, Luc and Belongie, Serge},
+  title     = {Rethinking Few-shot {3D} Point Cloud Semantic Segmentation},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  year      = {2024},
+}
+
+@inproceedings{gw,
+  author    = {Xu, Yating and Hu, Conghui and Zhao, Na and Lee, Gim Hee},
+  title     = {Generalized Few-shot Point Cloud Segmentation via Geometric Words},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision},
+  year      = {2023},
+}
+
+@inproceedings{queryguided,
+  author    = {Ning, Zhenhua and Tian, Zhuotao and Lu, Guangming and Pei, Wenjie},
+  title     = {Boosting Few-shot {3D} Point Cloud Segmentation via Query-Guided Enhancement},
+  booktitle = {Proceedings of the ACM International Conference on Multimedia},
+  year      = {2023},
+}
+
+@inproceedings{pseudoembed,
+  author    = {Tsai, Chih-Jung and Chen, Hwann-Tzong and Liu, Tyng-Luh},
+  title     = {Pseudo-Embedding for Generalized Few-Shot {3D} Segmentation},
+  booktitle = {European Conference on Computer Vision},
+  year      = {2024},
+}
+
+@inproceedings{notimetotrain,
+  author    = {Zhu, Xiangyang and Zhang, Renrui and He, Bowei and Guo, Ziyu and Liu, Jiaming and Xiao, Han and Fu, Chaoyou and Dong, Hao and Gao, Peng},
+  title     = {No Time to Train: Empowering Non-Parametric Networks for Few-shot {3D} Scene Segmentation},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  year      = {2024},
+}
+
+@inproceedings{mmfspcs,
+  author    = {An, Zhaochong and Sun, Guolei and Liu, Yun and Li, Runjia and Wu, Min and Cheng, Ming-Ming and Konukoglu, Ender and Belongie, Serge},
+  title     = {Multimodality Helps Few-shot {3D} Point Cloud Semantic Segmentation},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2025},
+}
+
+@inproceedings{protonet,
+  author    = {Snell, Jake and Swersky, Kevin and Zemel, Richard S.},
+  title     = {Prototypical Networks for Few-shot Learning},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2017},
+}
+
+% ========== Open-vocabulary / language-driven 3D scene understanding ==========
+
+@article{lowis3d,
+  author    = {Ding, Runyu and Yang, Jihan and Xue, Chuhui and Zhang, Wenqing and Bai, Song and Qi, Xiaojuan},
+  title     = {{Lowis3D}: Language-Driven Open-World Instance-Level {3D} Scene Understanding},
+  journal   = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  year      = {2024},
+}
+
+@inproceedings{clip2scene,
+  author    = {Chen, Runnan and Liu, Youquan and Kong, Lingdong and Zhu, Xinge and Ma, Yuexin and Li, Yikang and Hou, Yuenan and Qiao, Yu and Wang, Wenping},
+  title     = {{CLIP2Scene}: Towards Label-efficient {3D} Scene Understanding by {CLIP}},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  year      = {2023},
+}
+
+@inproceedings{openmask3d,
+  author    = {Takmaz, Ay{\c{c}}a and Fedele, Elisabetta and Sumner, Robert W. and Pollefeys, Marc and Tombari, Federico and Engelmann, Francis},
+  title     = {{OpenMask3D}: Open-Vocabulary {3D} Instance Segmentation},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2023},
+}
+
+@inproceedings{ovfm3d,
+  author    = {Jiang, Li and Shi, Shaoshuai and Schiele, Bernt},
+  title     = {Open-vocabulary {3D} Semantic Segmentation with Foundation Models},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  year      = {2024},
+}
+
+@inproceedings{clipfo3d,
+  author    = {Zhang, Junbo and Dong, Runpei and Ma, Kaisheng},
+  title     = {{CLIP-FO3D}: Learning Free Open-world {3D} Scene Representations from {2D} Dense {CLIP}},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision Workshops},
+  year      = {2023},
+}
+
+@inproceedings{clip2point,
+  author    = {Huang, Tianyu and Dong, Bowen and Yang, Yunhan and Huang, Xiaoshui and Lau, Rynson W.H. and Ouyang, Wanli and Zuo, Wangmeng},
+  title     = {{CLIP2Point}: Transfer {CLIP} to Point Cloud Classification with Image-Depth Pre-training},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision},
+  year      = {2023},
+}
+
+@inproceedings{li2024dense,
+  author    = {Li, Ruihuang and Zhang, Zhengqiang and He, Chenhang and Ma, Zhiyuan and Patel, Vishal M. and Zhang, Lei},
+  title     = {Dense Multimodal Alignment for Open-Vocabulary {3D} Scene Understanding},
+  booktitle = {European Conference on Computer Vision},
+  pages     = {416--434},
+  year      = {2024},
+}
+
+@inproceedings{conceptfusion,
+  author    = {Jatavallabhula, Krishna Murthy and Kuwajerwala, Alihusein and Gu, Qiao and Omama, Mohd and Chen, Tao and Maalouf, Alaa and Li, Shuang and Iyer, Ganesh and Saryazdi, Soroush and Keetha, Nikhil and Tewari, Ayush and others},
+  title     = {{ConceptFusion}: Open-set Multimodal {3D} Mapping},
+  booktitle = {Robotics: Science and Systems},
+  year      = {2023},
+}
+
+% ========== 2D open-vocabulary grounding and segmentation ==========
+
+@inproceedings{lseg,
+  author    = {Li, Boyi and Weinberger, Kilian Q. and Belongie, Serge and Koltun, Vladlen and Ranftl, Ren{\'e}},
+  title     = {Language-driven Semantic Segmentation},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2022},
+}
+
+@inproceedings{openseg,
+  author    = {Ghiasi, Golnaz and Gu, Xiuye and Cui, Yin and Lin, Tsung-Yi},
+  title     = {Scaling Open-Vocabulary Image Segmentation with Image-Level Labels},
+  booktitle = {European Conference on Computer Vision},
+  year      = {2022},
+}
+
+@inproceedings{maskclip,
+  author    = {Zhou, Chong and Loy, Chen Change and Dai, Bo},
+  title     = {Extract Free Dense Labels from {CLIP}},
+  booktitle = {European Conference on Computer Vision},
+  year      = {2022},
+}
+
+@inproceedings{li2022grounded,
+  author    = {Li, Liunian Harold and Zhang, Pengchuan and Zhang, Haotian and Yang, Jianwei and Li, Chunyuan and Zhong, Yiwu and Wang, Lijuan and Yuan, Lu and Zhang, Lei and Hwang, Jenq-Neng and others},
+  title     = {Grounded Language-Image Pre-training},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  pages     = {10965--10975},
+  year      = {2022},
+}
+
+@inproceedings{detic,
+  author    = {Zhou, Xingyi and Girdhar, Rohit and Joulin, Armand and Kr{\"a}henb{\"u}hl, Philipp and Misra, Ishan},
+  title     = {Detecting Twenty-thousand Classes using Image-level Supervision},
+  booktitle = {European Conference on Computer Vision},
+  year      = {2022},
+}
+
+@inproceedings{detclip,
+  author    = {Yao, Lewei and Han, Jianhua and Wen, Youpeng and Liang, Xiaodan and Xu, Dan and Zhang, Wei and Li, Zhenguo and Xu, Chunjing and Xu, Hang},
+  title     = {{DetCLIP}: Dictionary-Enriched Visual-Concept Paralleled Pre-training for Open-world Detection},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2022},
+}
+
+% ========== Training-free / open-vocab 3D pipelines ==========
+
+@article{ovsam3d,
+  author    = {Tai, Hanchen and He, Qingdong and Zhang, Jiangning and Qian, Yijie and Zhang, Zhenyu and Hu, Xiaobin and Li, Xiangtai and Wang, Yabiao and Liu, Yong},
+  title     = {Open-Vocabulary {SAM3D}: Towards Training-free Open-Vocabulary {3D} Scene Understanding},
+  journal   = {arXiv preprint arXiv:2405.15580},
+  year      = {2024},
+}
+
+@inproceedings{unimov3d,
+  author    = {He, Qingdong and Peng, Jinlong and Jiang, Zhengkai and Wu, Kai and Ji, Xiaozhong and Zhang, Jiangning and Wang, Yabiao and Wang, Chengjie and Chen, Mingang and Wu, Yunsheng},
+  title     = {{UniM-OV3D}: Uni-Modality Open-Vocabulary {3D} Scene Understanding with Fine-Grained Feature Representation},
+  booktitle = {International Joint Conference on Artificial Intelligence},
+  year      = {2024},
+}
+
+@inproceedings{mosaic3d,
+  author    = {Lee, Junha and Park, Chunghyun and Choe, Jaesung and Wang, Yu-Chiang Frank and Kautz, Jan and Cho, Minsu and Choy, Christopher},
+  title     = {{Mosaic3D}: Foundation Dataset and Model for Open-Vocabulary {3D} Segmentation},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  year      = {2025},
+}
+
+@inproceedings{wang2025mpec,
+  author    = {Wang, Yan and Jia, Baoxiong and Zhu, Ziyu and Huang, Siyuan},
+  title     = {Masked Point-Entity Contrast for Open-Vocabulary {3D} Scene Understanding},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  pages     = {14125--14136},
+  year      = {2025},
+  doi       = {10.1109/CVPR52734.2025.01318},
+}
+
+@inproceedings{sole,
+  author    = {Lee, Seungjun and Zhao, Yuyang and Lee, Gim Hee},
+  title     = {Segment Any {3D} Object with Language},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2025},
+}
+
+% ========== Point-cloud backbones and augmentation ==========
+
+@inproceedings{ptv3,
+  author    = {Wu, Xiaoyang and Jiang, Li and Wang, Peng-Shuai and Liu, Zhijian and Liu, Xihui and Qiao, Yu and Ouyang, Wanli and He, Tong and Zhao, Hengshuang},
+  title     = {Point Transformer {V3}: Simpler, Faster, Stronger},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  year      = {2024},
+}
+
+@inproceedings{mix3d,
+  author    = {Nekrasov, Alexey and Schult, Jonas and Litany, Or and Leibe, Bastian and Engelmann, Francis},
+  title     = {{Mix3D}: Out-of-Context Data Augmentation for {3D} Scenes},
+  booktitle = {International Conference on 3D Vision},
+  year      = {2021},
+}
+
+@inproceedings{pointmixup,
+  author    = {Chen, Yunlu and Hu, Vincent Tao and Gavves, Efstratios and Mensink, Thomas and Mettes, Pascal and Yang, Pengwan and Snoek, Cees G.M.},
+  title     = {{PointMixup}: Augmentation for Point Clouds},
+  booktitle = {European Conference on Computer Vision},
+  year      = {2020},
+}

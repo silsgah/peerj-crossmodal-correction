@@ -1,0 +1,458 @@
+\documentclass[fleqn,10pt,lineno]{wlpeerj}
+
+\usepackage{amsmath,amssymb}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{natbib}
+
+\title{Reliable Cross-Modal Correction of Frozen Foundation Models for Training-Free Open-Vocabulary 3D Segmentation}
+\author[1]{Silas Kwabla Gah}
+\affil[1]{Department of Computer Science, University of Ghana, Legon, Accra, Ghana}
+\corrauthor[1]{Silas Kwabla Gah}{skgah001@st.ug.edu.gh}
+
+\begin{abstract}
+Open-vocabulary 3D segmentation increasingly relies on foundation models whose complementary capabilities are obtained from different modalities. A dense 3D vision-language model provides scene-wide semantic coverage, whereas a promptable 2D model can provide localized evidence for categories that are weakly represented by the 3D prior. The difficulty is not simply to combine these predictions: projected 2D evidence is sparse, view dependent, and can overwrite correct 3D predictions. We study whether two independently pretrained and completely frozen models can be reconciled at inference time without task-specific training. The proposed framework uses RegionPLC as a dense 3D semantic prior and SAM~3 as a text-prompted sparse 2D source. Sparse masks are lifted through known camera geometry, and a dense prediction is corrected only when the winning novel-class hypothesis receives sufficient agreement across the views in which the point is geometrically observable. This produces a training-free cross-modal correction rule with a single operating threshold.
+
+Matched controls show that access to the sparse model alone is insufficient. On ScanNet200, unconditional overwrite reduces harmonic mean (HM) from 31.56 for the dense prior to 28.04, whereas verified correction reaches 33.68 HM with 46.44 base and 26.42 novel mIoU. On ScanNet++, direct correction improves novel recognition but damages base classes, reaching 26.72 HM; leakage-free cross-fitted verification reaches 32.00 HM with 31.81 base and 32.20 novel mIoU. The advantage over direct correction is therefore 5.63 and 5.28 HM points on ScanNet200 and ScanNet++, respectively. The result is stable under explicit z-buffer visibility, substantial view removal, and moderate camera-pose perturbation. To test whether the mechanism is tied to SAM~3, we replace the sparse source with GroundingDINO+SAM~2.1 on an independent five-scene diagnostic: direct correction obtains 17.82 HM and the pre-specified verification threshold obtains 18.84 HM. Analysis of 175,518 evaluable sparse correction candidates further shows that proposal precision rises from 6.14\% in the lowest populated agreement interval to 17.48\% in the highest, although point-weighted damage is not globally monotonic with agreement. The results support geometric cross-view verification as a practical inference-time criterion for controlling cross-modal correction, rather than unconditional injection of sparse open-vocabulary evidence.
+\end{abstract}
+
+\begin{document}
+\flushbottom
+\maketitle
+\thispagestyle{empty}
+
+\noindent\textbf{Keywords:} open-vocabulary 3D segmentation; point clouds; foundation models; cross-modal correction; multi-view geometry; training-free inference
+\medskip
+
+\section{Introduction}
+% ============================================================
+
+Open-vocabulary 3D scene understanding seeks to assign semantic meaning to three-dimensional environments without restricting recognition to a small closed set of categories. Recent progress has been driven by vision-language models that transfer semantic knowledge from large-scale image--text pretraining into 3D representations. OpenScene~\cite{peng2023openscene}, PLA~\cite{ding2023pla}, and RegionPLC~\cite{yang2024regionplc}, among others, demonstrate that language-aligned representations can substantially broaden the vocabulary available to 3D perception. Nevertheless, a practical limitation remains: a single frozen 3D model rarely provides uniformly reliable predictions over both common structural classes and long-tail object categories.
+
+A complementary source of semantic evidence is available from modern 2D foundation models. Promptable segmentation and grounding models can localize concepts directly from language or visual prompts. SAM~3, for example, extends promptable segmentation to concept prompts and can return masks for all instances matching a short text description~\cite{carion2025sam3}. GroundingDINO provides open-set language-conditioned detection~\cite{liu2024groundingdino}, while SAM~2 supplies high-quality promptable masks in images and video~\cite{ravi2025sam2}. Given posed RGB observations of a reconstructed scene, these models create an apparently simple route to improve 3D semantics: obtain 2D masks, project them into the point cloud, and use them to correct uncertain or missing 3D predictions.
+
+The difficulty is that the two sources are not interchangeable. A 3D vision-language model provides dense scene-wide predictions and benefits from explicit three-dimensional context, but its semantic resolution can be weak for fine-grained or infrequent categories. A 2D promptable model can provide strong localized evidence for text-addressable objects, but its output is sparse, view dependent, affected by occlusion and image ambiguity, and not intrinsically consistent across camera views. Consequently, a projected 2D prediction should not automatically replace an existing 3D prediction. The relevant problem is therefore not merely multimodal fusion, but \emph{reliable cross-modal correction}: under what conditions should independently generated sparse 2D evidence be permitted to modify a dense 3D semantic prior?
+
+This question is closely related to, but distinct from, prior work on learning open-vocabulary 3D representations. OpenScene aligns point features with CLIP embeddings~\cite{peng2023openscene}; PLA constructs hierarchical 3D--caption associations~\cite{ding2023pla}; and RegionPLC learns regional point-language representations from fused 2D foundation-model supervision~\cite{yang2024regionplc}. These approaches learn the 3D representation itself. Training-free methods such as OpenIns3D instead use powerful 2D models to name class-agnostic 3D proposals~\cite{huang2024openins3d}. Recent CAGS addresses cross-view granularity inconsistency in open-vocabulary Gaussian-splatting representations using contextual feature propagation and mask-centric contrastive learning~\cite{sun2026cags}. Our setting differs in a specific respect: both semantic sources are already trained and frozen, and the objective is to determine whether sparse evidence from one frozen modality should overwrite a prediction from another frozen modality, without learning a new representation or reconciliation network.
+
+We investigate this problem under the generalized few-shot 3D point-cloud segmentation (GFS-PCS) benchmarks introduced by GFS-VL~\cite{an2025gfsvl}. These benchmarks are useful because they expose a difficult base--novel balance: a method must recognize novel categories without sacrificing established base-class performance. GFS-VL combines dense but noisy 3D vision-language pseudo-labels with precise few-shot support through trained pseudo-label selection, adaptive infilling, and base--novel mixing~\cite{an2025gfsvl}. HOP3D subsequently addresses base--novel interference using hierarchical orthogonal prototypes and an entropy-based regularizer~\cite{zhao2026hop3d}. In contrast, our aim is not to compete with these trained approaches under equal supervision. We use their protocol to ask how far two frozen foundation models can be coordinated at inference time without task-specific parameter updates or support consumption.
+
+Our starting point is deliberately simple. RegionPLC supplies a dense open-vocabulary 3D prior. SAM~3 is prompted with the benchmark novel-class names on posed RGB frames, and the resulting masks are projected into the point cloud. A direct correction baseline replaces the dense prediction whenever any projected novel-class evidence is present. This control fails in two complementary ways. On ScanNet200 it reduces both novel performance and overall balance relative to the dense prior. On ScanNet++, where the dense novel prior is weaker, it improves novel mIoU but reduces base mIoU by 5.29 points. Sparse evidence can therefore be useful while still being unsafe to apply unconditionally.
+
+We address this failure using geometric cross-view verification. For every point and candidate novel class, we measure the fraction of geometrically valid observing views that support the same sparse semantic hypothesis. The dense prediction is corrected only when the winning hypothesis reaches a fixed agreement threshold. The method has no learned correction module and does not update either foundation model. The agreement score is not assumed to be a calibrated probability; it is a geometric support statistic used to reject weakly supported cross-modal interventions.
+
+The resulting empirical pattern is consistent across the two principal benchmarks. On ScanNet200, verified correction improves HM from 31.56 for dense RegionPLC and 28.04 for direct overwrite to 33.68. On ScanNet++, leakage-free two-fold threshold selection yields 32.00 HM compared with 21.50 for the dense prior and 26.72 for direct overwrite. The method is stable to explicit depth-based visibility filtering, missing views, and camera-pose perturbations. We additionally replace SAM~3 with GroundingDINO+SAM~2.1. On this independent five-scene diagnostic, the original pre-specified threshold improves HM from 17.82 under direct correction to 18.84. A point-level analysis over 175,518 evaluable candidate corrections shows that the correctness of the sparse proposal increases with cross-view agreement, from 6.14\% in the lowest populated agreement interval to 17.48\% in the highest. The relationship between agreement and raw point-weighted damage is not strictly monotonic, so we do not interpret agreement as a complete uncertainty model.
+
+The contributions of this work are:
+\begin{itemize}
+    \item We formulate the composition of frozen 2D and 3D foundation models as a \emph{selective cross-modal correction} problem rather than unconditional prediction fusion. This formulation separates the quality of the semantic sources from the decision of when sparse evidence is sufficiently supported to alter a dense 3D prior.
+    \item We introduce a training-free correction rule based on geometric cross-view verification. It requires no task-specific parameter learning and uses a single agreement threshold to determine when a projected novel-class hypothesis may replace the dense prediction.
+    \item Through matched same-input controls on ScanNet200 and ScanNet++, we show that unconditional correction can either reduce overall performance or damage base-class predictions, whereas verified correction improves HM by 5.63 and 5.28 points, respectively, over direct overwrite.
+    \item We characterize the mechanism through threshold sensitivity, explicit z-buffer visibility, missing-view and pose-perturbation tests, auxiliary gates, and an independent GroundingDINO+SAM~2.1 sparse source. The latter reproduces the qualitative advantage of verified over direct correction at the pre-specified operating threshold.
+    \item We provide a point-level reliability analysis showing that stronger cross-view agreement is associated with substantially higher sparse-proposal precision, while also documenting the limits of this relationship rather than treating agreement as a calibrated confidence estimate.
+\end{itemize}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\columnwidth]{fig/3D_prior.pdf}
+\caption{\textbf{Trained reconciliation vs.\ frozen cross-modal correction.} \textbf{Top:} prior methods such as GFS-VL train a 3D segmentor on base 3D labels and fine-tune a registration step on few-shot support. \textbf{Bottom:} we pair a frozen 3D vision-language model (RegionPLC) with a frozen promptable concept segmenter (SAM~3) prompted by the bare novel class names, and correct the dense prediction only when \emph{cross-view verification} confirms the sparse hypothesis. Neither branch is trained or fine-tuned on benchmark 3D annotations, and no few-shot support is consumed at inference.}
+\label{fig:teaser}
+\end{figure}
+
+% ============================================================
+\section{Related Work}
+% ============================================================
+
+\subsection{Open-vocabulary 3D scene understanding}
+
+Open-vocabulary 3D perception transfers semantic knowledge from large-scale 2D vision-language pretraining~\cite{radford2021clip} into 3D scenes. OpenScene learns dense 3D features co-embedded with text and image features, enabling zero-shot semantic queries over arbitrary vocabulary~\cite{peng2023openscene}. PLA constructs hierarchical 3D--caption pairs from multi-view images and uses contrastive learning to obtain language-aware 3D representations~\cite{ding2023pla}. Lowis3D extends language-driven understanding to the instance level~\cite{lowis3d}. RegionPLC increases the density and regional specificity of language supervision by fusing outputs from multiple 2D foundation models and learning regional point-language correspondences~\cite{yang2024regionplc}. Other methods lift dense CLIP features into 3D~\cite{clipfo3d,clip2scene,clip2point} or align across modalities at scale~\cite{li2024dense}. Open-vocabulary instance segmentation~\cite{openmask3d} and segmentation with 2D foundation models~\cite{ovfm3d} extend the paradigm further. We use RegionPLC as a frozen dense prior rather than modifying its training objective; our contribution is the correction rule, not the dense model.
+
+Training-free or proposal-centric methods provide a complementary direction. OpenIns3D uses a Mask--Snap--Lookup pipeline: class-agnostic 3D proposals are rendered into synthetic views and named using 2D open-world models~\cite{huang2024openins3d}. OV-SAM3D grows superpoints into 3D prompts and refines them with SAM masks~\cite{ovsam3d}. Such approaches demonstrate that strong 2D semantics can be transferred to 3D without learning a new vocabulary-specific 3D classifier. Their primary target, however, is instance-level understanding based on class-agnostic proposals. Our task is per-point semantic prediction over a fixed joint base/novel vocabulary, and we additionally reconcile the lifted 2D evidence with an independent dense 3D prior.
+
+A complementary line trains multimodal 3D encoders at larger scale. UniM-OV3D~\cite{unimov3d}, Mosaic3D~\cite{mosaic3d}, and SOLE~\cite{sole} learn richer point--image--language representations, but rely on substantially more training data. Such models could replace RegionPLC as the dense source without changing our correction rule.
+
+Recent training-free systems make geometry-guided 2D-to-3D transfer especially relevant to our setting. GeoOpen3D combines GroundingDINO and SAM with projection and depth-aware regularization for outdoor point-cloud segmentation~\cite{zhang2026geoopen3d}. It evaluates on SensatUrban and a custom island dataset, whereas we study indoor posed RGB-D scenes and the narrower problem of deciding when sparse 2D evidence may correct an independent dense 3D prediction. The methods are therefore related in their use of geometry to control transferred semantics, but their tasks and evaluation settings do not support a direct numerical comparison.
+
+CAGS is especially relevant because it identifies cross-view granularity inconsistency as a central problem when 2D segmentation cues are incorporated into open-vocabulary 3D Gaussian representations~\cite{sun2026cags}. CAGS addresses that problem through learned contextual feature propagation and mask-centric contrastive learning. Our method does not learn a Gaussian representation or a contextual propagation network. Instead, we study whether geometric agreement alone can control corrections between two already frozen semantic systems. The two approaches therefore address related cross-view inconsistency at different stages: representation learning in CAGS and inference-time semantic correction in our work. ConceptFusion~\cite{conceptfusion} similarly constructs open-set 3D maps from multi-view foundation-model features, but learns the map representation itself rather than arbitrating between two independent frozen predictions.
+
+Recent representation-learning methods provide strong context for this distinction. MPEC uses masked point--entity contrast and entity--language alignment to train a 3D encoder and reports 10.8 foreground mIoU and 27.4 foreground mAcc on ScanNet200~\cite{wang2025mpec}. UniM-OV3D also trains a multimodal 3D representation; on its ScanNet200 B170/N30 split it reports 22.3 hIoU, with 29.5 base and 17.1 novel mIoU~\cite{unimov3d}. These results demonstrate the strength of learned open-vocabulary representations, but they do not measure the GFS-PCS partitions or the frozen inference-time correction setting studied here.
+
+\subsection{Few-shot and generalized few-shot 3D segmentation}
+
+Few-shot 3D semantic segmentation seeks to recognize unseen categories from limited labeled support. Representative approaches are based on metric learning and prototypical networks~\cite{attmpti,protonet}, query-guided enhancement~\cite{queryguided}, non-parametric inference~\cite{notimetotrain}, pseudo-embedding~\cite{pseudoembed}, geometric words~\cite{gw}, and multi-modal few-shot learning~\cite{mmfspcs,coseg}. Recent work has further investigated feature enhancement and self-support. TopoProto uses persistent-homology-based prototype refinement together with geometry-aware hard-sample correction~\cite{wang2026topoproto}, while FESSNet combines feature enhancement, self-support, and dynamic multi-prototypes~\cite{xu2026fessnet}. These methods improve adaptation from sparse support but remain support-driven learning systems.
+
+GFS-PCS requires joint prediction of base and novel classes, making stability under novel-class adaptation particularly important. GFS-VL combines dense 3D vision-language pseudo-labels with few-shot samples through pseudo-label selection, adaptive infilling, and base--novel mixing~\cite{an2025gfsvl}. HOP3D targets the same stability--plasticity problem using hierarchical orthogonalization and entropy-based regularization~\cite{zhao2026hop3d}. Unlike both approaches, which perform base training and support-driven adaptation, we keep both foundation-model branches frozen and study whether dense--sparse reconciliation can succeed without task-specific model training or support consumption at inference. Accordingly, comparisons to GFS-VL and HOP3D are reported as supervision-intensive references rather than as strictly matched baselines.
+
+\subsection{Promptable 2D foundation models and 2D-to-3D transfer}
+
+Image-text pretraining~\cite{radford2021clip,flamingo,kosmos2} enables open-vocabulary 2D recognition, and a family of grounded dense-prediction models extends it to localization: language-driven segmentation~\cite{lseg}, open-vocabulary segmentation from image-level labels~\cite{openseg}, dense labels from frozen CLIP~\cite{maskclip}, and open-world detection~\cite{li2022grounded,detic,detclip}. SAM~\cite{kirillov2023sam} and SAM~2~\cite{ravi2025sam2} segment any region from geometric prompts but are class-agnostic; GroundingDINO combines grounded language pretraining with transformer detection to localize arbitrary text concepts~\cite{liu2024groundingdino}. SAM~3 introduces promptable concept segmentation, accepting text or exemplar prompts and returning masks for matching instances~\cite{carion2025sam3}. These models make it possible to generate semantic evidence without training a benchmark-specific 2D classifier. We use SAM~3 concept segmentation as a precise, training-free source of novel-class evidence in 2D and lift it to 3D by projection.
+
+Projecting 2D semantics into 3D is well established, but projection alone does not guarantee reliable semantic transfer. Viewpoint changes, occlusion, imperfect masks, class ambiguity, and inconsistent granularity can cause different images to support incompatible interpretations of the same 3D region. We therefore treat multi-view geometry not as a new voting primitive, but as the evidence available for deciding whether a proposed cross-modal correction is sufficiently supported. The contribution lies in the correction formulation, matched direct-versus-verified controls, and analysis of when sparse evidence helps or damages an independent dense prior.
+
+We build on frozen RegionPLC and evaluate under the ScanNet200~\cite{scannet200,scannet}/ScanNet++~\cite{scannetpp} GFS-PCS protocol of GFS-VL; unlike trained approaches that exploit supervised 3D backbones~\cite{ptv3} or support-driven augmentation~\cite{mix3d,pointmixup}, our reconciliation performs no parameter updates.
+
+% ============================================================
+\section{Problem Formulation}
+% ============================================================
+
+Let a 3D scene be represented by a point cloud
+\[
+P=\{p_i\}_{i=1}^{N}, \qquad p_i\in\mathbb{R}^{3},
+\]
+with posed RGB observations
+\[
+\mathcal{I}=\{(I_t,T_t,K_t)\}_{t=1}^{T},
+\]
+where $T_t$ is the camera-to-world pose and $K_t$ the camera intrinsic matrix. The evaluation vocabulary is partitioned into base classes $\mathcal{C}^{b}$ and novel classes $\mathcal{C}^{n}$, with $\mathcal{C}^{b}\cap\mathcal{C}^{n}=\varnothing$.
+
+A frozen dense 3D model $f_d$ produces a semantic hypothesis for every point,
+\[
+d_i = \arg\max_{c\in\mathcal{C}^{b}\cup\mathcal{C}^{n}}
+f_d(P)_{i,c}.
+\]
+This prediction has complete spatial coverage but may be unreliable for long-tail or visually fine-grained novel categories.
+
+An independently frozen 2D open-vocabulary model $f_s$ receives a text concept $n\in\mathcal{C}^{n}$ and an image $I_t$, producing a mask $M_t^n$. After geometric projection, these masks induce sparse candidate corrections in 3D. The central decision is therefore not how to train a fused representation, but whether a sparse hypothesis $\hat n_i$ should replace $d_i$.
+
+We seek an inference-time correction function
+\[
+y_i = \mathcal{A}(d_i,\hat n_i,r_i),
+\]
+where $r_i$ measures the geometric support of the sparse hypothesis. The desired operator should satisfy three properties: (i) it must preserve the dense prediction when sparse evidence is absent or weakly supported; (ii) it should permit novel evidence to correct the dense prior when multiple observations support the same hypothesis; and (iii) it must require no task-specific parameter learning.
+
+The GFS-PCS benchmarks provide a useful evaluation of this problem. ScanNet200 uses 12 base and 45 novel classes; ScanNet++ uses 12 base and 18 novel classes under the GFS-VL protocol~\cite{an2025gfsvl}. Performance is measured using base mIoU, novel mIoU, overall mIoU, and the harmonic mean
+\[
+\mathrm{HM} =
+\frac{2\,\mathrm{mIoU}_{B}\,\mathrm{mIoU}_{N}}
+{\mathrm{mIoU}_{B}+\mathrm{mIoU}_{N}}.
+\]
+The harmonic mean is particularly relevant because an unsafe correction mechanism can improve novel recognition while substantially damaging base performance.
+
+% ============================================================
+\section{Training-Free Cross-Modal Correction}
+% ============================================================
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\columnwidth]{fig/3D_architecture.pdf}
+\caption{\textbf{Pipeline overview (all components frozen).} A frozen 3D vision-language model provides a dense but noisy per-point prediction $d_i$. SAM~3, run on posed RGB frames with novel class names, produces sparse 2D masks that are lifted to the point cloud to give a cross-view agreement score $s_i$ for each point's winning novel-class hypothesis. The dense prediction is corrected only where the agreement exceeds a single threshold $\tau$. Neither branch is trained or fine-tuned, and no few-shot support is consumed at inference.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Dense 3D Semantic Prior}
+
+We instantiate $f_d$ with frozen RegionPLC~\cite{yang2024regionplc}. RegionPLC provides point-level open-vocabulary semantic scores derived from regional point-language contrastive learning. No RegionPLC parameter is updated in our method. For each point $p_i$, the dense branch supplies the label
+\[
+d_i = \arg\max_c z_{i,c},
+\]
+where $z_{i,c}$ denotes the RegionPLC semantic score for class $c$. The dense branch is always available and therefore serves both as the initial prediction and as the fallback prediction whenever the sparse branch is not permitted to intervene.
+
+This design is intentional. Rather than constructing a new multimodal representation, we preserve the independently pretrained 3D model and treat the 2D source as a potential correction channel. This makes it possible to isolate whether the reconciliation rule itself improves the use of otherwise identical semantic evidence.
+
+\subsection{Sparse 2D Open-Vocabulary Evidence}
+
+For the principal experiments, the sparse source is frozen SAM~3 promptable concept segmentation~\cite{carion2025sam3}. Each novel class name is used verbatim as the concept prompt; no synonym expansion, template ensemble, or benchmark-specific prompt engineering is applied. For each frame $I_t$ and novel concept $n$, SAM~3 produces a mask $M_t^n$. We retain masks using the fixed confidence setting 0.3 and uniformly subsample the available RGB sequence every 20th capture.
+
+A point is projected into frame $t$ using
+\[
+\tilde p_{it} = T_t^{-1}[p_i;1],
+\qquad
+[u_{it},v_{it},1]^\top \propto K_t \tilde p_{it}.
+\]
+The correspondence is considered frustum-valid when the projected depth is positive and the rounded pixel coordinate lies within the image. The principal method uses this frustum-valid definition; explicit depth-based visibility is evaluated separately as a robustness control.
+
+Only novel-class masks propose corrections. This restriction mirrors the evaluation question: can sparse open-vocabulary evidence repair weak novel predictions without destabilizing the dense base prediction? If no novel mask covers the projected point in any valid view, the sparse branch makes no proposal and the dense label is retained.
+
+\subsection{Geometric Cross-View Verification}
+
+Let $\mathcal{V}_i$ be the set of views in which point $p_i$ is geometrically valid. For a novel class $n$, define the cross-view agreement
+\[
+s_i(n)=
+\frac{
+\sum_{t\in\mathcal{V}_i}
+\mathbf{1}\!\left[M_t^n(u_{it},v_{it})=1\right]
+}{
+|\mathcal{V}_i|
+}.
+\]
+The winning sparse class and its agreement are
+\[
+\hat n_i = \arg\max_{n\in\mathcal{C}^{n}}s_i(n),
+\qquad
+s_i = \max_{n\in\mathcal{C}^{n}}s_i(n).
+\]
+
+The denominator includes every geometrically valid view, including views in which the sparse model produces no mask for the point. Thus, agreement measures repeated support for the same semantic hypothesis relative to the opportunities for that hypothesis to be observed. It is not treated as a calibrated posterior probability.
+
+This distinction matters. A single 2D prediction can be confident yet inconsistent with the remaining scene observations. Conversely, repeated support for the same class across independent viewpoints provides geometric evidence that the sparse hypothesis is spatially persistent. The agreement statistic therefore acts as a verification signal before cross-modal intervention.
+
+\subsection{Selective Semantic Correction}
+
+Given an operating threshold $\tau$, the final prediction is
+\[
+y_i =
+\begin{cases}
+\hat n_i, & s_i \geq \tau,\\
+d_i, & \text{otherwise}.
+\end{cases}
+\]
+
+The direct-correction control is obtained by allowing any valid sparse proposal to overwrite the dense prediction:
+\[
+y_i^{\mathrm{direct}} =
+\begin{cases}
+\hat n_i, & s_i > 0,\\
+d_i, & \text{otherwise}.
+\end{cases}
+\]
+Because the dense model, sparse masks, camera geometry, point clouds, and class vocabulary are identical between these two conditions, their difference isolates the effect of geometric verification.
+
+For ScanNet200, the principal operating point is fixed at $\tau=0.5$. The full threshold sweep is reported only as sensitivity analysis. ScanNet++ has no separate development split; to avoid selecting the operating threshold on the same scenes used for evaluation, we use deterministic two-fold cross-fitting over the 50 scenes. Each 25-scene fold is evaluated using a threshold selected only on the opposite fold from the fixed grid
+\[
+\{0.10,0.15,0.20,0.25,0.30,0.35,0.40,0.50\}.
+\]
+The two folds select 0.40 and 0.30, respectively.
+
+% ============================================================
+\section{Experimental Protocol}
+% ============================================================
+
+\subsection{Datasets and metrics}
+
+We evaluate on the GFS-PCS protocols introduced by GFS-VL~\cite{an2025gfsvl}. ScanNet200 contains 12 base and 45 novel evaluation classes and is evaluated over 312 validation scenes. ScanNet++ contains 12 base and 18 novel classes and is evaluated over 50 scenes. We report base mIoU (mIoU-B), novel mIoU (mIoU-N), all-class mIoU (mIoU-A), and base--novel HM.
+
+\subsection{Models and inputs}
+
+The dense source is the released annotation-free RegionPLC configuration used by the GFS-VL evaluation pipeline and remains frozen throughout. The principal sparse source is frozen SAM~3 concept segmentation. The sparse branch receives only the official novel class strings and posed RGB frames. Neither branch is fine-tuned on the benchmark scenes.
+
+For ScanNet200, RGB frames and camera parameters are obtained from the ScanNet sensor stream. For ScanNet++, we use the released undistorted DSLR imagery with the corresponding intrinsics and camera-to-world poses. Frames are sampled uniformly. All principal experiments were performed on a single NVIDIA T4 GPU.
+
+\subsection{Baselines and reference methods}
+
+Three rows form the controlled comparison. \emph{Dense only} uses RegionPLC without sparse correction. \emph{Direct correction} uses exactly the same SAM~3 masks and geometry as the proposed method but permits any sparse novel vote to overwrite the dense prediction. \emph{Verified correction} changes only the overwrite rule by requiring sufficient cross-view agreement. On ScanNet200, we also include the zero-shot OpenScene result reported by GFS-VL on this benchmark as an external frozen-model reference; this published result is unavailable for ScanNet++ in that paper.
+
+We additionally report GFS-VL~\cite{an2025gfsvl} and HOP3D~\cite{zhao2026hop3d} as trained GFS-PCS references. These are not supervision-matched baselines: both exploit benchmark-specific learning and few-shot support, whereas our two foundation-model branches remain frozen.
+
+\subsection{Independent sparse-source diagnostic}
+
+To test whether the observed correction behavior is specific to SAM~3, we construct a second sparse source using GroundingDINO~\cite{liu2024groundingdino} followed by SAM~2.1~\cite{ravi2025sam2}. This diagnostic uses five ScanNet200 scenes and ten matched RGB frames per scene. GroundingDINO provides language-conditioned proposals and SAM~2.1 produces the associated masks. The resulting hard semantic masks are lifted using the same geometry and the same direct-versus-verified correction definitions. The principal comparison retains the pre-specified ScanNet200 threshold $\tau=0.5$; thresholds from 0.2 to 0.7 are reported as sensitivity analysis and are not used to re-select the operating point.
+
+% ============================================================
+\section{Results}
+% ============================================================
+
+\subsection{Direct Correction versus Verified Correction}
+
+Table~\ref{tab:main} reports the principal comparison. The matched direct-correction control demonstrates that simply adding a strong 2D foundation model does not guarantee improvement.
+
+\begin{table}[t]
+\centering
+\caption{Principal GFS-PCS results. The OpenScene row is the zero-shot result reported by GFS-VL on the ScanNet200 split. GFS-VL and HOP3D are trained 5-shot references; our pipeline consumes no few-shot support.}
+\label{tab:main}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Dataset & Method & B & N & A & HM\\
+\midrule
+ScanNet200
+& Dense RegionPLC & 46.93 & 23.78 & 28.65 & 31.56\\
+& Dense OpenScene~\cite{an2025gfsvl} & 53.07 & 15.16 & 23.14 & 23.58\\
+& Direct SAM3 correction & 41.02 & 21.31 & 25.46 & 28.04\\
+& Verified correction ($\tau=.5$) & 46.44 & 26.42 & 30.63 & \textbf{33.68}\\
+& GFS-VL~\cite{an2025gfsvl} & 67.57 & 31.67 & 39.23 & 43.12\\
+& HOP3D~\cite{zhao2026hop3d} & 67.36 & 34.38 & 41.32 & 45.52\\
+\midrule
+ScanNet++
+& Dense RegionPLC & 32.10 & 16.16 & 22.54 & 21.50\\
+& Direct SAM3 correction & 26.81 & 26.63 & 26.70 & 26.72\\
+& Verified correction (cross-fit) & 31.81 & \textbf{32.20} & 32.04 & \textbf{32.00}\\
+& GFS-VL~\cite{an2025gfsvl} & 60.05 & 21.66 & 37.02 & 31.82\\
+& HOP3D~\cite{zhao2026hop3d} & 62.40 & 23.70 & 39.18 & 34.34\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:published_context} places the method beside recent published ScanNet200 open-vocabulary results. These are contextual references rather than direct competitors under our GFS-PCS protocol: the standard 200-class evaluation, foreground metrics, base/novel partitions, and training regimes differ. A valid numerical comparison to these methods on our task would require evaluating their released predictors on the same scenes and official GFS-PCS class splits.
+
+\begin{table}[t]
+\centering
+\caption{Published ScanNet200 open-vocabulary results reported by RegionPLC~\cite{yang2024regionplc}, Mosaic3D~\cite{mosaic3d}, MPEC~\cite{wang2025mpec}, and UniM-OV3D~\cite{unimov3d}. They use different protocols from the GFS-PCS results in Table~\ref{tab:main} and should not be ranked directly against them. Foreground metrics exclude background classes.}
+\label{tab:published_context}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{p{2.8cm}p{3.0cm}p{3.4cm}p{4.8cm}}
+\toprule
+Method & Evaluation & Published result & Training or protocol distinction\\
+\midrule
+RegionPLC & ScanNet200, all-class foreground & f-mIoU 9.1; f-mAcc 17.3 & Annotation-free open-world benchmark; learned 3D predictor.\\
+Mosaic3D (ScanNet) & ScanNet200, all-class foreground & f-mIoU 13.0; f-mAcc 24.5 & Trained with ScanNet-derived mask--caption data.\\
+Mosaic3D-5.6M & ScanNet200, all-class foreground & f-mIoU 15.7; f-mAcc 28.3 & Trained on mask--caption data from five datasets.\\
+MPEC & ScanNet200, all-class foreground & f-mIoU 10.8; f-mAcc 27.4 & Learns point--entity and entity--language representations.\\
+UniM-OV3D & ScanNet200, B170/N30 & hIoU 22.3; B 29.5; N 17.1 & Learned multimodal model; split differs from GFS-PCS.\\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+On ScanNet200, direct correction reduces HM from 31.56 to 28.04. The failure is not limited to base-class damage: novel mIoU also falls from 23.78 to 21.31, showing that many unverified sparse proposals are themselves incorrect. Verified correction reverses this behavior, reaching 46.44 base, 26.42 novel, and 33.68 HM. This is 10.10 HM points above the published zero-shot OpenScene result under the same ScanNet200 GFS-PCS benchmark, though it uses RegionPLC as the dense source and adds SAM~3 evidence. Relative to the matched direct-correction control, verification improves HM by 5.63 points. A paired scene bootstrap with 10,000 resamples gives a 95% confidence interval of [4.98, 6.22] HM points for this difference.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\columnwidth]{fig/3D_qualitative.pdf}
+\caption{\textbf{Qualitative results on ScanNet++.} Novel classes are colored; base and unlabeled points are grey. Columns show input RGB, ground-truth novel labels, the dense RegionPLC prior, and verified correction. The correction recovers text-promptable objects missed by the dense prior, including the windowsill and window frame (row~2) and blinds (row~3), while some sparse hypotheses over-extend onto otherwise correct dense regions. Per-scene novel mIoU (dense $\to$ verified): $15.5{\to}23.0$, $19.5{\to}33.2$, $6.9{\to}17.2$.}
+\label{fig:qual}
+\end{figure}
+
+ScanNet++ exhibits the complementary failure mode. Direct correction raises novel mIoU from 16.16 to 26.63, confirming that the sparse source contains useful information, but base mIoU falls from 32.10 to 26.81. The resulting 26.72 HM therefore reflects a substantial stability--plasticity trade-off. Cross-fitted verified correction preserves almost all of the dense base performance (31.81) while increasing novel mIoU to 32.20, yielding 32.00 HM. The improvement over direct correction is 5.28 HM points.
+
+The trained references contextualize rather than invalidate the result. On ScanNet200, supervised GFS-VL and HOP3D remain substantially stronger, particularly on base classes. On ScanNet++, however, the frozen verified pipeline reaches 32.00 HM, slightly above the reported GFS-VL HM of 31.82 and below HOP3D at 34.34. Because the supervision regimes differ, these values should be interpreted as reference points rather than as an equal-supervision ranking.
+
+\subsection{Threshold and Reliability Analysis}
+
+The ScanNet200 threshold sweep is shown in Table~\ref{tab:tau}. Performance improves rapidly between weak agreement and the central operating region, then forms a broad plateau.
+
+\begin{table}[t]
+\centering
+\caption{ScanNet200 sensitivity to the verification threshold. The principal operating point is $\tau=0.5$; the sweep is descriptive rather than a post-hoc selection procedure.}
+\label{tab:tau}
+\small
+\begin{tabular}{rrrr}
+\toprule
+$\tau$ & mIoU-B & mIoU-N & HM\\
+\midrule
+0.20 & 44.39 & 24.51 & 31.58\\
+0.30 & 45.67 & 25.86 & 33.02\\
+0.40 & 46.19 & 26.35 & 33.56\\
+0.50 & 46.44 & 26.42 & 33.68\\
+0.60 & 46.75 & 26.39 & 33.74\\
+0.70 & 46.88 & 26.06 & 33.49\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The empirical maximum occurs at 0.6, but differs from the pre-specified 0.5 operating point by only 0.06 HM. More importantly, the progression shows that stronger verification initially restores base performance while preserving the novel-class gain. This is the behavior expected if weakly supported sparse corrections are responsible for a substantial fraction of the damage under direct overwrite.
+
+We further analyze the independent GroundingDINO+SAM~2.1 diagnostic at the point level. Across 906,017 scene points, the sparse source proposes 197,747 corrections; 175,518 of these lie on points with valid evaluation labels. Table~\ref{tab:reliability} partitions these evaluable candidates by cross-view agreement.
+
+\begin{table}[t]
+\centering
+\caption{Point-level reliability analysis for GroundingDINO+SAM2.1 candidate corrections. Proposal precision is the fraction of sparse proposals equal to ground truth. Fix and damage are point-weighted transitions relative to the dense prediction. The empty lowest interval reflects the discrete agreement values occurring in these five scenes.}
+\label{tab:reliability}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Agreement & Candidates & Proposal precision & Fix & Damage & Net\\
+\midrule
+$(0,.2]$ & 0 & -- & -- & -- & --\\
+$(.2,.4]$ & 70,841 & 6.14 & 4.96 & 44.38 & -39.42\\
+$(.4,.6]$ & 58,712 & 7.76 & 3.88 & 51.26 & -47.38\\
+$(.6,.8]$ & 13,787 & 16.96 & 6.98 & 32.02 & -25.04\\
+$(.8,1]$ & 32,178 & 17.48 & 7.58 & 24.94 & -17.36\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Proposal precision increases monotonically across the populated intervals, from 6.14\% to 17.48\%, a factor of approximately 2.85 between the lowest and highest populated bins. The point-weighted damage and net rates are not globally monotonic: damage first increases from 44.38\% to 51.26\% before falling to 32.02\% and 24.94\%. We therefore do not interpret agreement as a calibrated uncertainty score or claim that every increase in agreement monotonically improves every correction statistic.
+
+The negative point-weighted net rates also do not contradict the HM improvement. Point accuracy weights each 3D point equally, so large surfaces and frequent classes dominate the count. Mean IoU instead assigns equal weight to semantic classes, and HM additionally balances base and novel class averages. Consequently, suppression of a large number of weakly supported corrections can change class-balanced IoU differently from the raw count of fixed and damaged points. The appropriate conclusion from Table~\ref{tab:reliability} is narrower: repeated cross-view support is informative about sparse-proposal correctness and high-agreement corrections exhibit a substantially lower damage rate than the middle-agreement regime, but agreement alone is not a complete model of correction utility.
+
+\subsection{Visibility and Pose Robustness}
+
+The principal lifting rule uses positive depth and image bounds rather than an explicit sensor-depth test. We therefore evaluate whether hidden-surface projection explains the gain. Adding a geometry-based z-buffer visibility test with a 5\,cm depth tolerance removes 2.55\% of the original point--view correspondences, yet HM changes only from 33.68 to 33.69. Tolerances of 2 and 10\,cm lead to the same qualitative conclusion. The result is therefore not driven by a large population of points projected through occluding surfaces.
+
+We next reduce the available views using deterministic nested subsets while holding $\tau=0.5$ fixed. Retaining 75\%, 50\%, and 25\% of the views yields 33.45, 33.01, and 32.09 HM, respectively, compared with 33.68 using all views. Even at 25\% view retention, performance remains above the 31.56 HM dense baseline. Cross-view verification therefore degrades gradually rather than collapsing when view coverage is reduced.
+
+Finally, we perturb camera poses over three deterministic seeds. Perturbations of 1\,cm/0.5$^\circ$, 2\,cm/1$^\circ$, and 5\,cm/2.0$^\circ$ yield 33.61$\pm$0.03, 33.47$\pm$0.05, and 33.02$\pm$0.06 HM, respectively. These results indicate that the observed improvement does not depend on unrealistically exact camera poses within the tested perturbation range.
+
+\subsection{Generalization to GroundingDINO + SAM2.1}
+
+A central concern for a correction mechanism built around SAM~3 is whether the result merely reflects the behavior of that particular sparse model. We therefore replace SAM~3 with an independently constructed GroundingDINO+SAM~2.1 pipeline while keeping the RegionPLC dense prior and the correction logic unchanged.
+
+The diagnostic contains five ScanNet200 scenes and ten matched frames per scene. Table~\ref{tab:gsam2} reports the aggregate results. Direct correction obtains 29.44 base, 12.78 novel, and 17.82 HM. At the pre-specified $\tau=0.5$ operating point, verified correction reaches 30.25 base, 13.68 novel, and 18.84 HM, an improvement of 1.02 HM over direct correction. Correction coverage falls from 21.83\% of points under direct overwrite to 12.49\%, consistent with the intended role of verification as a filter on sparse interventions.
+
+\begin{table}[t]
+\centering
+\caption{GroundingDINO+SAM2.1 source-independence diagnostic on five ScanNet200 scenes. The $\tau=0.5$ row is the pre-specified primary comparison; other thresholds are sensitivity results.}
+\label{tab:gsam2}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Method & mIoU-B & mIoU-N & HM & Correction coverage\\
+\midrule
+Dense only & 32.49 & 15.19 & 20.70 & 0.00\\
+Direct correction & 29.44 & 12.78 & 17.82 & 21.83\\
+Verified $\tau=.30$ & 29.87 & 13.36 & 18.46 & 19.07\\
+Verified $\tau=.40$ & 30.17 & 13.67 & 18.82 & 12.65\\
+Verified $\tau=.50$ & 30.25 & 13.68 & 18.84 & 12.49\\
+Verified $\tau=.60$ & 32.36 & 15.04 & 20.54 & 5.41\\
+Verified $\tau=.70$ & 32.46 & 15.61 & 21.08 & 3.85\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The absolute GroundingDINO+SAM~2.1 sparse source is weaker than the SAM~3 configuration and, at $\tau=0.5$, does not exceed the dense-only HM. This is important for interpretation: the experiment does not establish that the alternative sparse source is stronger. It establishes a more limited source-independence result---the same verified-versus-direct ordering appears when the sparse evidence generator is changed. Although $\tau=0.7$ slightly exceeds the dense baseline in this five-scene diagnostic, we do not select it post hoc as a new operating point.
+
+\subsection{Additional Controls}
+
+Two auxiliary gates were evaluated on top of the principal ScanNet200 verification rule. Requiring at least two frustum-valid observations before an overwrite gives 46.44 base, 25.94 novel, and 33.29 HM. Gating corrections using dense-model confidence gives 46.54 base, 26.18 novel, and 33.51 HM. Both remain below the 33.68 HM obtained from cross-view verification alone, suggesting that these additional heuristics do not explain the principal gain.
+
+We also evaluated whether the GFS-PCS support set adds value through two RegionPLC-feature mechanisms available without retraining either foundation model. A prototype-similarity gate changes novel mIoU by only +0.03 on the 26-scene development subset, with a paired-bootstrap interval touching zero. Blending support-derived prototype logits into the dense novel score reduces novel mIoU by 4.89 points at the least harmful tested non-zero blend. These results should not be generalized into a claim that few-shot support is intrinsically uninformative. Both tested mechanisms route support through the same RegionPLC feature space, whereas GFS-VL and HOP3D use support through trained adaptation mechanisms.
+
+On ScanNet++, measured end-to-end runtime on one NVIDIA T4 is approximately 198.0\,s per scene: 1.25\,s for the RegionPLC dense forward pass, 176.6\,s for SAM~3 concept inference over the sampled views and novel concepts, and 20.16\,s for projection and cross-view verification. The correction rule itself is therefore not the computational bottleneck; repeated 2D concept inference dominates the cost.
+
+% ============================================================
+\section{Discussion}
+% ============================================================
+
+The experiments support a distinction between \emph{semantic availability} and \emph{semantic admissibility}. A sparse foundation model may contain useful information that is absent from the dense 3D prior, yet this does not imply that every sparse prediction should be injected into the 3D output. ScanNet++ makes this distinction especially clear: direct correction substantially improves novel mIoU but simultaneously damages base mIoU. The sparse source is informative, but its interventions require control.
+
+Geometric cross-view verification provides such control without learning a new fusion network. Its role is not to discover semantics; semantics come from the frozen foundation models. Nor is its role to claim novelty for generic multi-view voting. Its role is to define an inference-time admissibility criterion for cross-modal correction: a sparse hypothesis must persist across a sufficient fraction of the views that geometrically observe the point before it is permitted to overwrite the dense prediction.
+
+The GroundingDINO+SAM~2.1 experiment strengthens this interpretation because the verified-versus-direct ordering survives a change in sparse source. At the same time, the modest five-scene gain and the weak absolute performance of that sparse source caution against an overly broad invariance claim. Sparse-source quality remains important. Verification can reject unsupported interventions; it cannot manufacture correct semantics when the candidate generator repeatedly proposes the wrong class.
+
+The reliability analysis provides a second qualification. Higher agreement is associated with substantially greater proposal precision, but raw point-weighted damage is not monotonic over all agreement bins. This is compatible with the segmentation results because mIoU and HM are class-balanced metrics, while point counts are dominated by frequent and spatially large classes. More generally, geometric persistence is only one component of semantic reliability. Future correction rules could combine cross-view support with class-conditioned calibration, depth-aware visibility, dense-source uncertainty, or semantic compatibility, provided these additions are validated without leakage.
+
+The comparison with CAGS~\cite{sun2026cags} also clarifies the scope of the contribution. Both works encounter inconsistency when 2D semantic evidence is transferred across views into 3D. CAGS addresses cross-view granularity inconsistency while learning a 3D Gaussian representation, using contextual propagation and contrastive objectives. Our method assumes the semantic representations already exist and asks whether one frozen system should be allowed to correct another. The resulting method is correspondingly simpler, but it addresses a different operational problem: inference-time coordination of independent pretrained models.
+
+Finally, the gap to trained GFS-PCS methods should be interpreted in light of supervision. On ScanNet200, GFS-VL and HOP3D remain substantially stronger because they learn from benchmark-specific base supervision and few-shot support. The purpose of the frozen pipeline is not to argue that training is unnecessary in general. Rather, it establishes how much can be obtained when parameter updates are unavailable or undesirable, and it isolates the correction mechanism under identical semantic evidence.
+
+% ============================================================
+\section{Limitations}
+% ============================================================
+
+The method depends on the quality and complementarity of both frozen sources. If the dense model is systematically wrong and the sparse model fails to propose the correct category, cross-view verification has no mechanism for recovering the missing semantics. Conversely, repeated sparse errors can still pass the agreement threshold when the same visual ambiguity persists across views.
+
+The sparse branch is most effective for object-like concepts that can be localized reliably from text. Structural or ambiguous categories may remain dominated by the dense 3D prior. The method also requires posed RGB observations and camera calibration. The robustness experiments show graceful degradation under missing views and moderate pose perturbation, but they do not remove this input requirement.
+
+The principal SAM~3 results use fixed sparse-model settings, including a confidence threshold of 0.3 and uniform frame subsampling. We have not exhaustively optimized or proven invariance to these settings. Similarly, the GroundingDINO+SAM~2.1 experiment is a five-scene source-independence diagnostic rather than a full-dataset replication. It supports the mechanism qualitatively but should not be interpreted as a definitive cross-backbone benchmark.
+
+The ScanNet++ operating threshold requires validation because the benchmark provides no separate development split. We address leakage by deterministic two-fold cross-fitting so that each evaluation scene uses a threshold selected only on the opposite fold. Nevertheless, a completely label-free operating-point selection procedure would be preferable for deployment.
+
+Finally, the point-level reliability analysis shows that cross-view agreement is informative but not sufficient as a calibrated uncertainty estimate. Proposal precision rises with agreement, yet damage and net pointwise correction are not globally monotonic. The present method should therefore be understood as a simple geometric verification rule rather than a complete probabilistic model of cross-modal reliability.
+
+% ============================================================
+\section{Conclusion}
+% ============================================================
+
+We studied inference-time coordination between two independently pretrained and frozen semantic systems for open-vocabulary 3D segmentation. A dense 3D vision-language model supplies scene-wide predictions, while a promptable 2D foundation model supplies sparse novel-class evidence projected through known camera geometry. The central empirical finding is that the sparse evidence should not be used unconditionally. Direct correction either reduces overall performance or trades novel improvement for substantial base-class damage.
+
+Geometric cross-view verification provides a simple way to control these interventions. On ScanNet200, verified correction reaches 33.68 HM compared with 28.04 for direct overwrite; on ScanNet++, leakage-free verified correction reaches 32.00 HM compared with 26.72 for direct overwrite. The behavior is stable to explicit visibility filtering, missing views, and pose perturbation. Replacing SAM~3 with GroundingDINO+SAM~2.1 preserves the verified-over-direct ordering at the pre-specified operating point, while point-level analysis shows that sparse-proposal precision increases substantially with stronger cross-view agreement.
+
+These results support selective cross-modal correction as a useful design principle for composing frozen foundation models: complementary semantic evidence should be admitted according to evidence for its reliability, rather than injected solely because another model produced it. The present work uses geometric persistence as that evidence; richer training-free reliability models remain an important direction for future work.
+
+% ============================================================
+\section*{Data and code availability}
+% ============================================================
+
+The manuscript source, evaluation scripts, and saved result logs and summaries are available in the public project repository at \url{https://github.com/silsgah/peerj-crossmodal-correction}. Reproducing the full experiments requires ScanNet200 and ScanNet++ data, foundation-model checkpoints, and precomputed caches; these third-party or large files are not redistributed and must be obtained under their respective terms.
+
+% ============================================================
+% References
+% ============================================================
+
+\bibliographystyle{apalike}
+\bibliography{lib}
+
+\end{document}

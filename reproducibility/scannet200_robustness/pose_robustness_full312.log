@@ -1,0 +1,196 @@
+============================================================================================
+ACCV POSE-PERTURBATION ROBUSTNESS
+============================================================================================
+scenes : 312
+tau    : 0.5
+seeds  : [20260827, 20260828, 20260829]
+
+clean     : 0.0 cm / 0.0 deg
+mild      : 1.0 cm / 0.5 deg
+moderate  : 2.0 cm / 1.0 deg
+strong    : 5.0 cm / 2.0 deg
+
+dense        base  46.93 | novel  23.78 | HM  31.56
+
+--- clean seed=20260827 ---
+[  1/312] scene0011_00 frames=60
+[ 25/312] scene0081_02 frames=32
+[ 50/312] scene0149_00 frames=36
+[ 75/312] scene0222_01 frames=104
+[100/312] scene0329_00 frames=39
+[125/312] scene0377_01 frames=26
+[150/312] scene0432_01 frames=8
+[175/312] scene0535_00 frames=18
+[200/312] scene0578_00 frames=38
+[225/312] scene0608_00 frames=85
+[250/312] scene0651_00 frames=26
+[275/312] scene0678_02 frames=58
+[300/312] scene0697_03 frames=68
+[312/312] scene0704_01 frames=45
+clean                    base  46.44 | novel  26.42 | HM  33.68 | any 27.22% | pass  7.79%
+
+--- mild seed=20260827 ---
+[  1/312] scene0011_00 frames=60
+[ 25/312] scene0081_02 frames=32
+[ 50/312] scene0149_00 frames=36
+[ 75/312] scene0222_01 frames=104
+[100/312] scene0329_00 frames=39
+[125/312] scene0377_01 frames=26
+[150/312] scene0432_01 frames=8
+[175/312] scene0535_00 frames=18
+[200/312] scene0578_00 frames=38
+[225/312] scene0608_00 frames=85
+[250/312] scene0651_00 frames=26
+[275/312] scene0678_02 frames=58
+[300/312] scene0697_03 frames=68
+[312/312] scene0704_01 frames=45
+mild_seed20260827        base  46.47 | novel  26.37 | HM  33.65 | any 27.62% | pass  7.64%
+
+--- mild seed=20260828 ---
+[  1/312] scene0011_00 frames=60
+[ 25/312] scene0081_02 frames=32
+[ 50/312] scene0149_00 frames=36
+[ 75/312] scene0222_01 frames=104
+[100/312] scene0329_00 frames=39
+[125/312] scene0377_01 frames=26
+[150/312] scene0432_01 frames=8
+[175/312] scene0535_00 frames=18
+[200/312] scene0578_00 frames=38
+[225/312] scene0608_00 frames=85
+[250/312] scene0651_00 frames=26
+[275/312] scene0678_02 frames=58
+[300/312] scene0697_03 frames=68
+[312/312] scene0704_01 frames=45
+mild_seed20260828        base  46.46 | novel  26.33 | HM  33.61 | any 27.61% | pass  7.64%
+
+--- mild seed=20260829 ---
+[  1/312] scene0011_00 frames=60
+[ 25/312] scene0081_02 frames=32
+[ 50/312] scene0149_00 frames=36
+[ 75/312] scene0222_01 frames=104
+[100/312] scene0329_00 frames=39
+[125/312] scene0377_01 frames=26
+[150/312] scene0432_01 frames=8
+[175/312] scene0535_00 frames=18
+[200/312] scene0578_00 frames=38
+[225/312] scene0608_00 frames=85
+[250/312] scene0651_00 frames=26
+[275/312] scene0678_02 frames=58
+[300/312] scene0697_03 frames=68
+[312/312] scene0704_01 frames=45
+mild_seed20260829        base  46.46 | novel  26.30 | HM  33.58 | any 27.57% | pass  7.62%
+
+--- moderate seed=20260827 ---
+[  1/312] scene0011_00 frames=60
+[ 25/312] scene0081_02 frames=32
+[ 50/312] scene0149_00 frames=36
+[ 75/312] scene0222_01 frames=104
+[100/312] scene0329_00 frames=39
+[125/312] scene0377_01 frames=26
+[150/312] scene0432_01 frames=8
+[175/312] scene0535_00 frames=18
+[200/312] scene0578_00 frames=38
+[225/312] scene0608_00 frames=85
+[250/312] scene0651_00 frames=26
+[275/312] scene0678_02 frames=58
+[300/312] scene0697_03 frames=68
+[312/312] scene0704_01 frames=45
+moderate_seed20260827    base  46.49 | novel  26.19 | HM  33.50 | any 28.16% | pass  7.37%
+
+--- moderate seed=20260828 ---
+[  1/312] scene0011_00 frames=60
+[ 25/312] scene0081_02 frames=32
+[ 50/312] scene0149_00 frames=36
+[ 75/312] scene0222_01 frames=104
+[100/312] scene0329_00 frames=39
+[125/312] scene0377_01 frames=26
+[150/312] scene0432_01 frames=8
+[175/312] scene0535_00 frames=18
+[200/312] scene0578_00 frames=38
+[225/312] scene0608_00 frames=85
+[250/312] scene0651_00 frames=26
+[275/312] scene0678_02 frames=58
+[300/312] scene0697_03 frames=68
+[312/312] scene0704_01 frames=45
+moderate_seed20260828    base  46.48 | novel  26.18 | HM  33.49 | any 28.13% | pass  7.38%
+
+--- moderate seed=20260829 ---
+[  1/312] scene0011_00 frames=60
+[ 25/312] scene0081_02 frames=32
+[ 50/312] scene0149_00 frames=36
+[ 75/312] scene0222_01 frames=104
+[100/312] scene0329_00 frames=39
+[125/312] scene0377_01 frames=26
+[150/312] scene0432_01 frames=8
+[175/312] scene0535_00 frames=18
+[200/312] scene0578_00 frames=38
+[225/312] scene0608_00 frames=85
+[250/312] scene0651_00 frames=26
+[275/312] scene0678_02 frames=58
+[300/312] scene0697_03 frames=68
+[312/312] scene0704_01 frames=45
+moderate_seed20260829    base  46.48 | novel  26.08 | HM  33.41 | any 28.09% | pass  7.35%
+
+--- strong seed=20260827 ---
+[  1/312] scene0011_00 frames=60
+[ 25/312] scene0081_02 frames=32
+[ 50/312] scene0149_00 frames=36
+[ 75/312] scene0222_01 frames=104
+[100/312] scene0329_00 frames=39
+[125/312] scene0377_01 frames=26
+[150/312] scene0432_01 frames=8
+[175/312] scene0535_00 frames=18
+[200/312] scene0578_00 frames=38
+[225/312] scene0608_00 frames=85
+[250/312] scene0651_00 frames=26
+[275/312] scene0678_02 frames=58
+[300/312] scene0697_03 frames=68
+[312/312] scene0704_01 frames=45
+strong_seed20260827      base  46.51 | novel  25.64 | HM  33.06 | any 29.33% | pass  6.84%
+
+--- strong seed=20260828 ---
+[  1/312] scene0011_00 frames=60
+[ 25/312] scene0081_02 frames=32
+[ 50/312] scene0149_00 frames=36
+[ 75/312] scene0222_01 frames=104
+[100/312] scene0329_00 frames=39
+[125/312] scene0377_01 frames=26
+[150/312] scene0432_01 frames=8
+[175/312] scene0535_00 frames=18
+[200/312] scene0578_00 frames=38
+[225/312] scene0608_00 frames=85
+[250/312] scene0651_00 frames=26
+[275/312] scene0678_02 frames=58
+[300/312] scene0697_03 frames=68
+[312/312] scene0704_01 frames=45
+strong_seed20260828      base  46.51 | novel  25.62 | HM  33.04 | any 29.27% | pass  6.84%
+
+--- strong seed=20260829 ---
+[  1/312] scene0011_00 frames=60
+[ 25/312] scene0081_02 frames=32
+[ 50/312] scene0149_00 frames=36
+[ 75/312] scene0222_01 frames=104
+[100/312] scene0329_00 frames=39
+[125/312] scene0377_01 frames=26
+[150/312] scene0432_01 frames=8
+[175/312] scene0535_00 frames=18
+[200/312] scene0578_00 frames=38
+[225/312] scene0608_00 frames=85
+[250/312] scene0651_00 frames=26
+[275/312] scene0678_02 frames=58
+[300/312] scene0697_03 frames=68
+[312/312] scene0704_01 frames=45
+strong_seed20260829      base  46.50 | novel  25.52 | HM  32.95 | any 29.24% | pass  6.77%
+
+CLEAN IDENTITY: PASS
+
+============================================================================================
+SUMMARY
+============================================================================================
+dense      base  46.93 | novel  23.78 | HM  31.56
+clean      base  46.44 | novel  26.42 | HM  33.68
+mild       base  46.46±0.01 | novel  26.33±0.04 | HM  33.61±0.03 | ΔHM  -0.06
+moderate   base  46.48±0.01 | novel  26.15±0.06 | HM  33.47±0.05 | ΔHM  -0.21
+strong     base  46.51±0.00 | novel  25.59±0.07 | HM  33.02±0.06 | ΔHM  -0.66
+
+POSE ROBUSTNESS COMPLETE

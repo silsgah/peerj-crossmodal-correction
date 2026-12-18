@@ -1,0 +1,345 @@
+========================================================================================
+ACCV SAME-INPUT / DIRECT SAM3 CONTROL
+========================================================================================
+scenes: 312
+
+[  1/312] scene0011_00 N=237,360 frames= 60 sparse=  9.4% time=0.0m
+[  2/312] scene0011_01 N=239,261 frames= 69 sparse=  7.6% time=0.1m
+[  3/312] scene0015_00 N=217,086 frames= 50 sparse= 23.2% time=0.1m
+[  4/312] scene0019_00 N=136,769 frames= 15 sparse= 10.2% time=0.1m
+[  5/312] scene0019_01 N=165,356 frames= 16 sparse=  9.6% time=0.1m
+[  6/312] scene0025_00 N=173,392 frames= 98 sparse= 60.3% time=0.2m
+[  7/312] scene0025_01 N=165,720 frames= 89 sparse= 60.5% time=0.2m
+[  8/312] scene0025_02 N=177,900 frames= 38 sparse= 58.9% time=0.3m
+[  9/312] scene0030_00 N=293,811 frames= 63 sparse= 30.6% time=0.3m
+[ 10/312] scene0030_01 N=284,801 frames= 42 sparse= 20.2% time=0.4m
+[ 11/312] scene0030_02 N=284,243 frames= 49 sparse= 26.2% time=0.4m
+[ 12/312] scene0046_00 N=186,857 frames=124 sparse= 29.8% time=0.4m
+[ 13/312] scene0046_01 N=198,471 frames=124 sparse= 30.1% time=0.5m
+[ 14/312] scene0046_02 N=199,774 frames= 63 sparse= 24.1% time=0.6m
+[ 15/312] scene0050_00 N=211,406 frames=117 sparse= 38.7% time=0.6m
+[ 16/312] scene0050_01 N=199,034 frames= 93 sparse= 39.2% time=0.7m
+[ 17/312] scene0050_02 N=196,815 frames=110 sparse= 33.9% time=0.7m
+[ 18/312] scene0063_00 N=76,966 frames= 15 sparse=  5.3% time=0.7m
+[ 19/312] scene0064_00 N=230,672 frames= 31 sparse= 32.3% time=0.8m
+[ 20/312] scene0064_01 N=195,252 frames= 21 sparse= 29.1% time=0.8m
+[ 21/312] scene0077_00 N=92,807 frames= 13 sparse=  6.1% time=0.8m
+[ 22/312] scene0077_01 N=90,381 frames= 24 sparse= 12.0% time=0.8m
+[ 23/312] scene0081_00 N=51,381 frames=  8 sparse= 48.4% time=0.8m
+[ 24/312] scene0081_01 N=179,955 frames= 36 sparse= 59.9% time=0.8m
+[ 25/312] scene0081_02 N=153,929 frames= 32 sparse=  9.4% time=0.8m
+[ 26/312] scene0084_00 N=116,845 frames= 50 sparse= 11.1% time=0.9m
+[ 27/312] scene0084_01 N=111,833 frames= 42 sparse=  9.7% time=0.9m
+[ 28/312] scene0084_02 N=98,346 frames= 28 sparse=  6.3% time=0.9m
+[ 29/312] scene0086_00 N=124,572 frames= 36 sparse= 11.6% time=0.9m
+[ 30/312] scene0086_01 N=124,210 frames= 35 sparse= 13.4% time=0.9m
+[ 31/312] scene0086_02 N=124,091 frames= 32 sparse=  7.4% time=0.9m
+[ 32/312] scene0088_00 N=166,872 frames= 28 sparse= 48.9% time=1.0m
+[ 33/312] scene0088_01 N=145,650 frames= 27 sparse= 30.0% time=1.0m
+[ 34/312] scene0088_02 N=170,685 frames= 56 sparse= 48.0% time=1.0m
+[ 35/312] scene0088_03 N=136,812 frames= 40 sparse= 46.5% time=1.0m
+[ 36/312] scene0095_00 N=214,895 frames= 41 sparse= 62.8% time=1.1m
+[ 37/312] scene0095_01 N=216,254 frames= 40 sparse= 63.5% time=1.1m
+[ 38/312] scene0100_00 N=52,304 frames= 26 sparse= 22.3% time=1.1m
+[ 39/312] scene0100_01 N=51,211 frames= 28 sparse= 26.9% time=1.1m
+[ 40/312] scene0100_02 N=50,328 frames= 25 sparse= 23.7% time=1.1m
+[ 41/312] scene0131_00 N=177,091 frames= 27 sparse= 42.0% time=1.1m
+[ 42/312] scene0131_01 N=172,221 frames= 29 sparse= 35.4% time=1.2m
+[ 43/312] scene0131_02 N=140,599 frames= 21 sparse= 27.4% time=1.2m
+[ 44/312] scene0139_00 N=72,007 frames= 23 sparse= 11.5% time=1.2m
+[ 45/312] scene0144_00 N=126,879 frames= 36 sparse= 44.4% time=1.2m
+[ 46/312] scene0144_01 N=116,341 frames= 34 sparse= 35.8% time=1.2m
+[ 47/312] scene0146_00 N=60,438 frames= 36 sparse= 13.5% time=1.2m
+[ 48/312] scene0146_01 N=59,330 frames= 28 sparse= 13.7% time=1.2m
+[ 49/312] scene0146_02 N=64,383 frames= 35 sparse= 13.6% time=1.3m
+[ 50/312] scene0149_00 N=162,396 frames= 36 sparse=  3.3% time=1.3m
+[ 51/312] scene0153_00 N=47,709 frames= 15 sparse= 18.6% time=1.3m
+[ 52/312] scene0153_01 N=49,553 frames= 19 sparse= 15.6% time=1.3m
+[ 53/312] scene0164_00 N=94,315 frames= 48 sparse=  7.5% time=1.3m
+[ 54/312] scene0164_01 N=88,073 frames= 21 sparse=  4.4% time=1.3m
+[ 55/312] scene0164_02 N=92,825 frames= 31 sparse=  5.7% time=1.3m
+[ 56/312] scene0164_03 N=89,190 frames= 28 sparse=  3.3% time=1.3m
+[ 57/312] scene0169_00 N=239,354 frames= 51 sparse= 31.4% time=1.4m
+[ 58/312] scene0169_01 N=228,074 frames= 38 sparse= 30.3% time=1.4m
+[ 59/312] scene0187_00 N=173,752 frames= 57 sparse= 21.6% time=1.4m
+[ 60/312] scene0187_01 N=144,163 frames= 46 sparse= 19.8% time=1.5m
+[ 61/312] scene0193_00 N=101,783 frames= 18 sparse= 13.8% time=1.5m
+[ 62/312] scene0193_01 N=93,668 frames= 11 sparse= 11.5% time=1.5m
+[ 63/312] scene0196_00 N=146,032 frames= 40 sparse= 37.6% time=1.5m
+[ 64/312] scene0203_00 N=205,756 frames= 37 sparse= 24.1% time=1.5m
+[ 65/312] scene0203_01 N=206,210 frames= 36 sparse= 25.3% time=1.5m
+[ 66/312] scene0203_02 N=238,392 frames= 52 sparse= 30.1% time=1.6m
+[ 67/312] scene0207_00 N=304,396 frames= 50 sparse= 24.7% time=1.6m
+[ 68/312] scene0207_01 N=269,274 frames= 49 sparse= 23.3% time=1.7m
+[ 69/312] scene0207_02 N=347,322 frames= 65 sparse= 24.4% time=1.7m
+[ 70/312] scene0208_00 N=407,386 frames= 60 sparse= 40.3% time=1.7m
+[ 71/312] scene0217_00 N=126,385 frames= 32 sparse= 10.7% time=1.8m
+[ 72/312] scene0221_00 N=185,828 frames= 25 sparse= 14.8% time=1.8m
+[ 73/312] scene0221_01 N=170,654 frames= 19 sparse= 15.8% time=1.8m
+[ 74/312] scene0222_00 N=234,831 frames=136 sparse= 40.4% time=1.9m
+[ 75/312] scene0222_01 N=235,777 frames=104 sparse= 34.5% time=1.9m
+[ 76/312] scene0231_00 N=419,537 frames=111 sparse= 33.6% time=2.0m
+[ 77/312] scene0231_01 N=438,565 frames=109 sparse= 35.8% time=2.1m
+[ 78/312] scene0231_02 N=353,013 frames= 79 sparse= 31.3% time=2.2m
+[ 79/312] scene0246_00 N=201,062 frames= 74 sparse= 41.7% time=2.2m
+[ 80/312] scene0249_00 N=331,031 frames= 69 sparse= 33.9% time=2.3m
+[ 81/312] scene0251_00 N=226,765 frames= 39 sparse=  9.2% time=2.3m
+[ 82/312] scene0256_00 N=108,517 frames= 36 sparse= 32.7% time=2.3m
+[ 83/312] scene0256_01 N=111,617 frames= 45 sparse= 35.0% time=2.3m
+[ 84/312] scene0256_02 N=92,069 frames= 30 sparse= 36.8% time=2.3m
+[ 85/312] scene0257_00 N=180,928 frames= 40 sparse= 16.7% time=2.4m
+[ 86/312] scene0277_00 N=79,184 frames= 27 sparse=  9.2% time=2.4m
+[ 87/312] scene0277_01 N=82,628 frames= 23 sparse=  8.7% time=2.4m
+[ 88/312] scene0277_02 N=82,251 frames= 21 sparse=  3.8% time=2.4m
+[ 89/312] scene0278_00 N=77,020 frames= 20 sparse=  4.2% time=2.4m
+[ 90/312] scene0278_01 N=83,269 frames= 18 sparse=  2.7% time=2.4m
+[ 91/312] scene0300_00 N=140,216 frames= 44 sparse= 20.3% time=2.4m
+[ 92/312] scene0300_01 N=173,223 frames= 44 sparse= 16.6% time=2.5m
+[ 93/312] scene0304_00 N=164,016 frames= 45 sparse= 24.2% time=2.5m
+[ 94/312] scene0307_00 N=371,616 frames= 52 sparse= 16.9% time=2.5m
+[ 95/312] scene0307_01 N=412,511 frames= 82 sparse= 28.2% time=2.6m
+[ 96/312] scene0307_02 N=408,633 frames= 53 sparse= 18.1% time=2.6m
+[ 97/312] scene0314_00 N=87,446 frames= 24 sparse= 75.3% time=2.7m
+[ 98/312] scene0316_00 N=78,769 frames= 20 sparse= 17.5% time=2.7m
+[ 99/312] scene0328_00 N=111,467 frames= 35 sparse=  9.1% time=2.7m
+[100/312] scene0329_00 N=355,413 frames= 39 sparse= 27.3% time=2.7m
+[101/312] scene0329_01 N=368,473 frames= 29 sparse= 19.9% time=2.7m
+[102/312] scene0329_02 N=358,910 frames= 35 sparse= 30.1% time=2.8m
+[103/312] scene0334_00 N=197,174 frames= 29 sparse= 17.9% time=2.8m
+[104/312] scene0334_01 N=226,580 frames= 27 sparse= 18.8% time=2.8m
+[105/312] scene0334_02 N=211,497 frames= 27 sparse= 28.8% time=2.8m
+[106/312] scene0338_00 N=106,339 frames= 21 sparse=  4.6% time=2.8m
+[107/312] scene0338_01 N=85,459 frames= 20 sparse=  5.2% time=2.8m
+[108/312] scene0338_02 N=84,445 frames= 12 sparse=  3.9% time=2.9m
+[109/312] scene0342_00 N=89,958 frames= 15 sparse=  9.3% time=2.9m
+[110/312] scene0343_00 N=165,618 frames= 31 sparse= 13.4% time=2.9m
+[111/312] scene0351_00 N=172,134 frames= 37 sparse= 57.9% time=2.9m
+[112/312] scene0351_01 N=170,840 frames= 22 sparse= 39.0% time=2.9m
+[113/312] scene0353_00 N=208,782 frames= 75 sparse= 39.3% time=3.0m
+[114/312] scene0353_01 N=203,737 frames= 59 sparse= 35.1% time=3.0m
+[115/312] scene0353_02 N=191,953 frames= 54 sparse= 33.6% time=3.1m
+[116/312] scene0354_00 N=110,569 frames= 29 sparse= 47.6% time=3.1m
+[117/312] scene0355_00 N=136,135 frames= 27 sparse= 41.8% time=3.1m
+[118/312] scene0355_01 N=67,623 frames= 15 sparse= 23.7% time=3.1m
+[119/312] scene0356_00 N=81,172 frames= 34 sparse= 12.0% time=3.1m
+[120/312] scene0356_01 N=96,610 frames= 33 sparse= 11.0% time=3.1m
+[121/312] scene0356_02 N=83,613 frames= 22 sparse= 11.5% time=3.1m
+[122/312] scene0357_00 N=136,945 frames= 23 sparse=  6.4% time=3.1m
+[123/312] scene0357_01 N=133,055 frames= 23 sparse=  8.5% time=3.1m
+[124/312] scene0377_00 N=111,811 frames= 23 sparse=  6.9% time=3.2m
+[125/312] scene0377_01 N=131,297 frames= 26 sparse=  6.7% time=3.2m
+[126/312] scene0377_02 N=113,557 frames= 19 sparse= 11.2% time=3.2m
+[127/312] scene0378_00 N=156,298 frames= 48 sparse= 35.7% time=3.2m
+[128/312] scene0378_01 N=196,608 frames= 58 sparse= 30.4% time=3.2m
+[129/312] scene0378_02 N=161,593 frames= 50 sparse= 30.9% time=3.3m
+[130/312] scene0382_00 N=100,285 frames= 24 sparse=  6.8% time=3.3m
+[131/312] scene0382_01 N=96,933 frames= 21 sparse=  8.2% time=3.3m
+[132/312] scene0389_00 N=201,003 frames= 36 sparse= 10.3% time=3.3m
+[133/312] scene0406_00 N=48,864 frames= 36 sparse= 24.7% time=3.3m
+[134/312] scene0406_01 N=45,557 frames= 31 sparse= 26.0% time=3.3m
+[135/312] scene0406_02 N=41,752 frames= 31 sparse= 25.1% time=3.4m
+[136/312] scene0412_00 N=175,557 frames= 60 sparse= 25.4% time=3.4m
+[137/312] scene0412_01 N=133,337 frames= 34 sparse= 30.4% time=3.4m
+[138/312] scene0414_00 N=192,685 frames= 19 sparse= 11.9% time=3.4m
+[139/312] scene0423_00 N=53,074 frames= 20 sparse= 31.1% time=3.4m
+[140/312] scene0423_01 N=41,518 frames= 16 sparse=  0.3% time=3.4m
+[141/312] scene0423_02 N=60,071 frames= 22 sparse=  3.7% time=3.4m
+[142/312] scene0426_00 N=135,867 frames= 57 sparse= 32.5% time=3.5m
+[143/312] scene0426_01 N=137,586 frames= 41 sparse= 31.8% time=3.5m
+[144/312] scene0426_02 N=125,149 frames= 38 sparse= 25.6% time=3.5m
+[145/312] scene0426_03 N=126,181 frames= 32 sparse= 23.5% time=3.5m
+[146/312] scene0427_00 N=74,074 frames= 33 sparse= 48.4% time=3.5m
+[147/312] scene0430_00 N=210,249 frames= 58 sparse= 41.1% time=3.6m
+[148/312] scene0430_01 N=126,166 frames= 40 sparse= 47.9% time=3.6m
+[149/312] scene0432_00 N=39,529 frames=  7 sparse=  8.5% time=3.6m
+[150/312] scene0432_01 N=37,547 frames=  8 sparse= 11.2% time=3.6m
+[151/312] scene0435_00 N=254,998 frames= 82 sparse= 33.8% time=3.7m
+[152/312] scene0435_01 N=273,280 frames= 82 sparse= 33.9% time=3.7m
+[153/312] scene0435_02 N=210,308 frames= 41 sparse= 29.4% time=3.7m
+[154/312] scene0435_03 N=203,722 frames= 46 sparse= 30.0% time=3.8m
+[155/312] scene0441_00 N=86,191 frames= 20 sparse= 25.1% time=3.8m
+[156/312] scene0458_00 N=65,264 frames= 50 sparse= 22.6% time=3.9m
+[157/312] scene0458_01 N=69,167 frames= 58 sparse= 29.0% time=4.1m
+[158/312] scene0461_00 N=59,134 frames= 13 sparse= 17.3% time=4.1m
+[159/312] scene0462_00 N=156,714 frames= 29 sparse=  6.3% time=4.1m
+[160/312] scene0474_00 N=182,281 frames= 41 sparse= 43.3% time=4.2m
+[161/312] scene0474_01 N=213,949 frames= 53 sparse= 36.7% time=4.2m
+[162/312] scene0474_02 N=252,355 frames= 62 sparse= 32.9% time=4.3m
+[163/312] scene0474_03 N=195,084 frames= 76 sparse= 27.3% time=4.3m
+[164/312] scene0474_04 N=178,388 frames= 22 sparse= 17.2% time=4.3m
+[165/312] scene0474_05 N=131,255 frames= 41 sparse= 33.4% time=4.3m
+[166/312] scene0488_00 N=108,319 frames= 15 sparse=  1.1% time=4.3m
+[167/312] scene0488_01 N=109,452 frames= 28 sparse=  0.9% time=4.4m
+[168/312] scene0490_00 N=131,283 frames= 28 sparse= 51.6% time=4.4m
+[169/312] scene0494_00 N=62,048 frames= 18 sparse= 37.2% time=4.4m
+[170/312] scene0496_00 N=192,962 frames= 29 sparse= 28.6% time=4.4m
+[171/312] scene0500_00 N=396,942 frames= 54 sparse=  7.8% time=4.4m
+[172/312] scene0500_01 N=352,674 frames= 40 sparse=  3.7% time=4.5m
+[173/312] scene0518_00 N=130,180 frames= 37 sparse= 44.4% time=4.5m
+[174/312] scene0527_00 N=65,893 frames= 17 sparse= 11.4% time=4.5m
+[175/312] scene0535_00 N=90,268 frames= 18 sparse= 33.0% time=4.5m
+[176/312] scene0549_00 N=161,973 frames= 21 sparse= 31.0% time=4.5m
+[177/312] scene0549_01 N=200,947 frames= 30 sparse= 44.1% time=4.6m
+[178/312] scene0550_00 N=127,677 frames= 98 sparse= 18.8% time=4.6m
+[179/312] scene0552_00 N=123,103 frames= 23 sparse=  3.5% time=4.6m
+[180/312] scene0552_01 N=91,978 frames= 16 sparse=  3.4% time=4.6m
+[181/312] scene0553_00 N=62,854 frames= 38 sparse= 14.8% time=4.6m
+[182/312] scene0553_01 N=61,388 frames= 36 sparse= 14.7% time=4.7m
+[183/312] scene0553_02 N=67,632 frames= 39 sparse= 12.9% time=4.7m
+[184/312] scene0558_00 N=92,953 frames= 18 sparse=  3.4% time=4.7m
+[185/312] scene0558_01 N=141,342 frames= 39 sparse=  8.3% time=4.7m
+[186/312] scene0558_02 N=173,904 frames= 42 sparse=  7.8% time=4.7m
+[187/312] scene0559_00 N=89,796 frames= 15 sparse= 30.2% time=4.7m
+[188/312] scene0559_01 N=81,654 frames= 12 sparse= 27.9% time=4.7m
+[189/312] scene0559_02 N=118,005 frames= 18 sparse= 36.3% time=4.7m
+[190/312] scene0565_00 N=167,558 frames= 27 sparse= 48.7% time=4.8m
+[191/312] scene0568_00 N=232,453 frames= 42 sparse= 14.5% time=4.8m
+[192/312] scene0568_01 N=239,388 frames= 34 sparse= 14.8% time=4.8m
+[193/312] scene0568_02 N=232,577 frames= 36 sparse= 14.6% time=4.9m
+[194/312] scene0574_00 N=55,521 frames= 26 sparse=  6.5% time=4.9m
+[195/312] scene0574_01 N=53,641 frames= 43 sparse=  5.5% time=4.9m
+[196/312] scene0574_02 N=62,475 frames= 40 sparse= 15.0% time=4.9m
+[197/312] scene0575_00 N=194,207 frames= 74 sparse= 50.7% time=4.9m
+[198/312] scene0575_01 N=201,935 frames= 77 sparse= 60.7% time=5.0m
+[199/312] scene0575_02 N=202,882 frames= 76 sparse= 56.2% time=5.0m
+[200/312] scene0578_00 N=147,607 frames= 38 sparse= 12.5% time=5.1m
+[201/312] scene0578_01 N=114,840 frames= 30 sparse= 12.9% time=5.1m
+[202/312] scene0578_02 N=128,553 frames= 30 sparse= 15.3% time=5.1m
+[203/312] scene0580_00 N=158,047 frames=120 sparse= 35.5% time=5.2m
+[204/312] scene0580_01 N=165,009 frames= 95 sparse= 36.9% time=5.2m
+[205/312] scene0583_00 N=146,782 frames= 49 sparse= 16.1% time=5.2m
+[206/312] scene0583_01 N=98,239 frames= 40 sparse= 18.0% time=5.2m
+[207/312] scene0583_02 N=89,810 frames= 42 sparse= 16.3% time=5.3m
+[208/312] scene0591_00 N=175,600 frames= 44 sparse= 33.9% time=5.3m
+[209/312] scene0591_01 N=190,792 frames= 44 sparse= 45.0% time=5.3m
+[210/312] scene0591_02 N=187,656 frames= 59 sparse= 52.7% time=5.4m
+[211/312] scene0593_00 N=211,902 frames= 58 sparse= 25.9% time=5.4m
+[212/312] scene0593_01 N=179,252 frames= 31 sparse= 42.8% time=5.4m
+[213/312] scene0595_00 N=142,330 frames= 19 sparse=  4.7% time=5.4m
+[214/312] scene0598_00 N=145,562 frames= 25 sparse=  8.0% time=5.4m
+[215/312] scene0598_01 N=91,924 frames= 22 sparse= 25.8% time=5.4m
+[216/312] scene0598_02 N=176,139 frames= 41 sparse=  8.1% time=5.5m
+[217/312] scene0599_00 N=141,933 frames= 48 sparse=  9.3% time=5.5m
+[218/312] scene0599_01 N=149,922 frames= 57 sparse= 10.7% time=5.5m
+[219/312] scene0599_02 N=122,711 frames= 62 sparse= 14.5% time=5.5m
+[220/312] scene0606_00 N=164,401 frames= 63 sparse= 37.7% time=5.6m
+[221/312] scene0606_01 N=152,050 frames= 71 sparse= 35.8% time=5.6m
+[222/312] scene0606_02 N=167,932 frames= 64 sparse= 23.7% time=5.7m
+[223/312] scene0607_00 N=113,156 frames= 25 sparse= 17.1% time=5.7m
+[224/312] scene0607_01 N=78,387 frames= 15 sparse=  6.5% time=5.7m
+[225/312] scene0608_00 N=186,579 frames= 85 sparse= 49.2% time=5.7m
+[226/312] scene0608_01 N=191,107 frames= 72 sparse= 52.2% time=5.8m
+[227/312] scene0608_02 N=235,030 frames= 74 sparse= 43.6% time=5.8m
+[228/312] scene0609_00 N=78,836 frames= 28 sparse= 20.2% time=5.8m
+[229/312] scene0609_01 N=115,550 frames= 28 sparse= 18.7% time=5.8m
+[230/312] scene0609_02 N=134,987 frames= 43 sparse= 15.3% time=5.9m
+[231/312] scene0609_03 N=69,895 frames= 18 sparse=  7.5% time=5.9m
+[232/312] scene0616_00 N=310,248 frames= 75 sparse= 25.9% time=5.9m
+[233/312] scene0616_01 N=297,626 frames= 84 sparse= 19.4% time=6.0m
+[234/312] scene0618_00 N=232,740 frames= 23 sparse=  3.2% time=6.0m
+[235/312] scene0621_00 N=250,821 frames= 67 sparse= 34.7% time=6.0m
+[236/312] scene0629_00 N=255,083 frames= 69 sparse= 29.6% time=6.1m
+[237/312] scene0629_01 N=244,962 frames= 67 sparse= 29.2% time=6.1m
+[238/312] scene0629_02 N=225,983 frames= 41 sparse= 23.2% time=6.2m
+[239/312] scene0633_00 N=101,007 frames= 40 sparse= 29.3% time=6.2m
+[240/312] scene0633_01 N=99,171 frames= 36 sparse= 19.0% time=6.2m
+[241/312] scene0643_00 N=167,360 frames= 49 sparse= 31.3% time=6.2m
+[242/312] scene0644_00 N=299,472 frames= 51 sparse= 57.2% time=6.3m
+[243/312] scene0645_00 N=352,477 frames=113 sparse= 29.5% time=6.3m
+[244/312] scene0645_01 N=330,321 frames=131 sparse= 36.0% time=6.4m
+[245/312] scene0645_02 N=269,529 frames= 73 sparse= 31.4% time=6.5m
+[246/312] scene0647_00 N=196,185 frames= 28 sparse= 17.8% time=6.5m
+[247/312] scene0647_01 N=194,360 frames= 30 sparse= 15.9% time=6.5m
+[248/312] scene0648_00 N=167,915 frames=104 sparse= 43.5% time=6.6m
+[249/312] scene0648_01 N=172,602 frames= 97 sparse= 43.1% time=6.6m
+[250/312] scene0651_00 N=88,450 frames= 26 sparse=  3.3% time=6.6m
+[251/312] scene0651_01 N=79,213 frames= 22 sparse=  1.0% time=6.6m
+[252/312] scene0651_02 N=124,048 frames= 22 sparse=  5.3% time=6.7m
+[253/312] scene0652_00 N=100,286 frames= 36 sparse= 34.3% time=6.7m
+[254/312] scene0653_00 N=284,951 frames= 97 sparse= 57.4% time=6.7m
+[255/312] scene0653_01 N=331,565 frames=120 sparse= 65.7% time=6.8m
+[256/312] scene0655_00 N=139,138 frames= 16 sparse= 35.8% time=6.8m
+[257/312] scene0655_01 N=159,475 frames= 24 sparse= 25.7% time=6.9m
+[258/312] scene0655_02 N=133,857 frames= 14 sparse= 24.8% time=6.9m
+[259/312] scene0658_00 N=129,951 frames= 14 sparse= 12.9% time=6.9m
+[260/312] scene0660_00 N=110,960 frames= 26 sparse= 20.1% time=6.9m
+[261/312] scene0663_00 N=184,428 frames= 74 sparse= 49.5% time=6.9m
+[262/312] scene0663_01 N=258,402 frames= 86 sparse= 46.2% time=7.0m
+[263/312] scene0663_02 N=48,076 frames= 72 sparse= 44.1% time=7.0m
+[264/312] scene0664_00 N=44,585 frames= 36 sparse= 22.9% time=7.0m
+[265/312] scene0664_01 N=45,436 frames= 35 sparse= 22.7% time=7.0m
+[266/312] scene0664_02 N=46,804 frames= 32 sparse= 22.4% time=7.1m
+[267/312] scene0665_00 N=252,726 frames= 26 sparse= 23.9% time=7.1m
+[268/312] scene0665_01 N=200,688 frames= 21 sparse=  9.8% time=7.1m
+[269/312] scene0670_00 N=176,038 frames= 76 sparse= 10.8% time=7.1m
+[270/312] scene0670_01 N=256,524 frames= 89 sparse= 14.8% time=7.2m
+[271/312] scene0671_00 N=81,469 frames= 20 sparse= 46.0% time=7.2m
+[272/312] scene0671_01 N=51,187 frames= 16 sparse= 46.1% time=7.2m
+[273/312] scene0678_00 N=364,811 frames= 62 sparse= 35.6% time=7.2m
+[274/312] scene0678_01 N=377,683 frames= 59 sparse= 17.8% time=7.3m
+[275/312] scene0678_02 N=328,973 frames= 58 sparse= 18.8% time=7.3m
+[276/312] scene0684_00 N=41,364 frames= 22 sparse= 22.1% time=7.3m
+[277/312] scene0684_01 N=39,474 frames= 13 sparse= 29.6% time=7.3m
+[278/312] scene0685_00 N=132,720 frames= 49 sparse= 17.7% time=7.3m
+[279/312] scene0685_01 N=138,130 frames= 47 sparse= 21.3% time=7.4m
+[280/312] scene0685_02 N=222,253 frames= 75 sparse= 15.5% time=7.4m
+[281/312] scene0686_00 N=89,776 frames= 39 sparse=  9.2% time=7.4m
+[282/312] scene0686_01 N=91,616 frames= 33 sparse=  7.5% time=7.4m
+[283/312] scene0686_02 N=84,543 frames= 32 sparse=  9.2% time=7.4m
+[284/312] scene0689_00 N=122,129 frames= 21 sparse= 33.7% time=7.4m
+[285/312] scene0690_00 N=106,050 frames= 23 sparse= 22.5% time=7.5m
+[286/312] scene0690_01 N=109,935 frames= 20 sparse= 20.2% time=7.5m
+[287/312] scene0693_00 N=41,327 frames= 44 sparse= 35.4% time=7.5m
+[288/312] scene0693_01 N=47,986 frames= 45 sparse= 34.3% time=7.5m
+[289/312] scene0693_02 N=47,996 frames= 41 sparse= 32.2% time=7.5m
+[290/312] scene0695_00 N=133,418 frames= 43 sparse= 19.6% time=7.5m
+[291/312] scene0695_01 N=143,776 frames= 47 sparse= 45.2% time=7.6m
+[292/312] scene0695_02 N=157,025 frames= 51 sparse= 42.9% time=7.6m
+[293/312] scene0695_03 N=205,565 frames= 70 sparse= 29.6% time=7.6m
+[294/312] scene0696_00 N=231,067 frames= 33 sparse= 25.3% time=7.7m
+[295/312] scene0696_01 N=288,139 frames= 48 sparse= 28.4% time=7.7m
+[296/312] scene0696_02 N=305,916 frames= 40 sparse= 25.8% time=7.7m
+[297/312] scene0697_00 N=139,300 frames= 71 sparse= 20.2% time=7.8m
+[298/312] scene0697_01 N=146,820 frames= 77 sparse= 20.6% time=7.8m
+[299/312] scene0697_02 N=166,855 frames= 73 sparse= 24.0% time=7.8m
+[300/312] scene0697_03 N=165,912 frames= 68 sparse= 22.7% time=7.9m
+[301/312] scene0699_00 N=153,041 frames= 54 sparse= 22.2% time=7.9m
+[302/312] scene0700_00 N=167,755 frames=114 sparse= 46.8% time=7.9m
+[303/312] scene0700_01 N=153,877 frames=104 sparse= 40.9% time=8.0m
+[304/312] scene0700_02 N=148,642 frames= 92 sparse= 57.2% time=8.0m
+[305/312] scene0701_00 N=73,550 frames= 26 sparse= 54.7% time=8.0m
+[306/312] scene0701_01 N=77,206 frames= 27 sparse= 47.8% time=8.1m
+[307/312] scene0701_02 N=110,945 frames= 32 sparse= 64.4% time=8.1m
+[308/312] scene0702_00 N=54,769 frames= 21 sparse= 14.0% time=8.1m
+[309/312] scene0702_01 N=56,603 frames= 14 sparse= 17.7% time=8.1m
+[310/312] scene0702_02 N=32,788 frames= 15 sparse= 28.8% time=8.1m
+[311/312] scene0704_00 N=183,029 frames= 61 sparse= 34.2% time=8.1m
+[312/312] scene0704_01 N=149,982 frames= 45 sparse= 44.7% time=8.1m
+
+========================================================================================
+FULL 57-CLASS SAME-INPUT RESULTS
+========================================================================================
+dense           base  46.93 | novel  23.78 | HM  31.56
+direct_any      base  41.02 | novel  21.31 | HM  28.04
+consensus_020   base  44.39 | novel  24.51 | HM  31.58
+consensus_030   base  45.67 | novel  25.86 | HM  33.02
+consensus_040   base  46.19 | novel  26.35 | HM  33.56
+submitted_050   base  46.44 | novel  26.42 | HM  33.68
+
+========================================================================================
+OVERRIDE / COVERAGE
+========================================================================================
+SAM3 any-vote coverage: 26.53%
+direct_any     :  26.53% of evaluable points overwritten
+consensus_020  :  16.87% of evaluable points overwritten
+consensus_030  :  12.15% of evaluable points overwritten
+consensus_040  :   9.49% of evaluable points overwritten
+submitted_050  :   7.96% of evaluable points overwritten
+
+========================================================================================
+NOVEL-ONLY SAM3 DIAGNOSTIC
+========================================================================================
+sparse-only novel mIoU : 11.64
+NOTE: base classes were not prompted/generated in the saved SAM3 masks, therefore sparse-only is NOT a complete 57-way segmentation baseline.
+
+runtime min: 8.12

@@ -1,0 +1,82 @@
+========================================================================================
+J2 — CROSS-VIEW AGREEMENT AS CORRECTION RELIABILITY
+========================================================================================
+Evidence       : existing GroundingDINO + SAM2.1 hard semantic masks
+Dense prior    : frozen RegionPLC
+Projection     : imported directly from successful J1 evaluator
+Model inference: NONE
+Existing files : READ ONLY
+Threshold use  : descriptive bins only; no threshold selection
+========================================================================================
+
+[1/5] scene0011_00
+  points                 : 237,360
+  valid GT points        : 206,883 (87.16%)
+  candidates, all points : 47,968 (20.21%)
+  candidates, valid GT   : 39,972
+
+[2/5] scene0246_00
+  points                 : 201,062
+  valid GT points        : 164,055 (81.59%)
+  candidates, all points : 46,997 (23.37%)
+  candidates, valid GT   : 38,320
+
+[3/5] scene0458_01
+  points                 : 69,167
+  valid GT points        : 58,136 (84.05%)
+  candidates, all points : 12,602 (18.22%)
+  candidates, valid GT   : 11,324
+
+[4/5] scene0621_00
+  points                 : 250,821
+  valid GT points        : 238,733 (95.18%)
+  candidates, all points : 59,415 (23.69%)
+  candidates, valid GT   : 57,798
+
+[5/5] scene0578_00
+  points                 : 147,607
+  valid GT points        : 129,092 (87.46%)
+  candidates, all points : 30,765 (20.84%)
+  candidates, valid GT   : 28,104
+
+==============================================================================================================
+J1 RECONSTRUCTION CHECKS — PASS
+==============================================================================================================
+Total points              : 906,017  [expected 906,017]
+Candidates, all points    : 197,747  (21.8260%)
+Evaluated GT points       : 796,899
+Candidates with valid GT  : 175,518
+Direct reconstruction     : B=29.44 N=12.78 HM=17.82
+tau=.50 reconstruction    : B=30.25 N=13.68 HM=18.84
+
+==============================================================================================================
+AGREEMENT → CORRECTION RELIABILITY
+==============================================================================================================
+Agreement             N     Share   DenseAcc   PropPrec       Fix    Damage       Net   GT-Novel
+------------------------------------------------------------------------------------------------
+(0,.2]                0     0.00%        n/a        n/a       n/a       n/a       n/a        n/a
+(.2,.4]          70,841    40.36%     45.56%      6.14%     4.96%    44.38%   -39.42%     15.66%
+(.4,.6]          58,712    33.45%     55.14%      7.76%     3.88%    51.26%   -47.38%     19.08%
+(.6,.8]          13,787     7.86%     42.00%     16.96%     6.98%    32.02%   -25.04%     35.96%
+(.8,1]           32,178    18.33%     34.84%     17.48%     7.58%    24.94%   -17.36%     24.18%
+------------------------------------------------------------------------------------------------
+
+OUTCOME COUNTS BY AGREEMENT BIN
+--------------------------------------------------------------------------------------------------------------
+Agreement            FIX      DAMAGE     BOTH CORR    BOTH WRONG       TOTAL
+----------------------------------------------------------------------------
+(0,.2]                 0           0             0             0           0
+(.2,.4]            3,517      31,442           834        35,048      70,841
+(.4,.6]            2,277      30,096         2,277        24,062      58,712
+(.6,.8]              963       4,415         1,375         7,034      13,787
+(.8,1]             2,440       8,025         3,186        18,527      32,178
+
+DESCRIPTIVE TREND CHECKS — NOT USED FOR THRESHOLD SELECTION
+Proposal precision non-decreasing : True
+Damage rate non-increasing        : False
+Net benefit non-decreasing        : False
+
+Saved: /teamspace/studios/this_studio/3D-RL/journal_ivc/outputs/gsam2_agreement_reliability5.json
+Runtime: 6.0s
+
+J2 COMPLETE — ALL HARD CONSISTENCY CHECKS PASSED

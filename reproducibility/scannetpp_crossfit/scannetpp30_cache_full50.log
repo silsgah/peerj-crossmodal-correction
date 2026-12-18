@@ -1,0 +1,140 @@
+[setup] pool_by_idx: /teamspace/studios/this_studio/VisualPromptGFSS/cgs3d/GFS-VL/pointcept/models/PLA/pcseg/ops/pool_by_idx/build_torch251_glibc231/pool_by_idx.cpython-310-x86_64-linux-gnu.so
+[setup] softgroup_ops: /teamspace/studios/this_studio/VisualPromptGFSS/cgs3d/GFS-VL/pointcept/models/PLA/pcseg/external_libs/softgroup_ops/build_torch251_glibc231/softgroup_ops.cpython-310-x86_64-linux-gnu.so
+/teamspace/studios/this_studio/verl_venv/lib/python3.10/site-packages/spconv/pytorch/functional.py:47: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  _TORCH_CUSTOM_FWD = amp.custom_fwd(cast_inputs=torch.float16)
+/teamspace/studios/this_studio/verl_venv/lib/python3.10/site-packages/spconv/pytorch/functional.py:97: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+/teamspace/studios/this_studio/verl_venv/lib/python3.10/site-packages/spconv/pytorch/functional.py:163: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+/teamspace/studios/this_studio/verl_venv/lib/python3.10/site-packages/spconv/pytorch/functional.py:243: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+/teamspace/studios/this_studio/verl_venv/lib/python3.10/site-packages/spconv/pytorch/functional.py:332: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+/teamspace/studios/this_studio/verl_venv/lib/python3.10/site-packages/spconv/pytorch/functional.py:369: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+/teamspace/studios/this_studio/verl_venv/lib/python3.10/site-packages/spconv/pytorch/functional.py:389: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+/teamspace/studios/this_studio/verl_venv/lib/python3.10/site-packages/spconv/pytorch/functional.py:412: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+/teamspace/studios/this_studio/verl_venv/lib/python3.10/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+=> loaded text embedding from 'CLIP'
+==> Loading parameters from checkpoint /teamspace/studios/this_studio/VisualPromptGFSS/cgs3d/GFS-VL/pretrain_weights/3d_vlm_weight/sparseunet32_636.pth to GPU
+/teamspace/studios/this_studio/VisualPromptGFSS/cgs3d/GFS-VL/pointcept/models/PLA/pcseg/models/vision_networks/network_template.py:252: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(filename, map_location=loc_type)
+==> Checkpoint trained from version: pcseg+0.1.0+be9e2bb+pyceca594
+Not updated weight task_head.cls_head.weight: torch.Size([30, 512])
+==> Done (loaded 407/408)
+========================================================================================
+ACCV SCANNET++ 30-WAY CACHE
+========================================================================================
+DATA : /teamspace/studios/this_studio/VisualPromptGFSS/cgs3d/GFS-VL/data/ScanNetpp/val
+RAW  : /teamspace/studios/this_studio/VisualPromptGFSS/cgs3d/data/scannetpp_raw/data
+OUT  : /teamspace/studios/this_studio/VisualPromptGFSS/rcasa/experiments/accv_rebuttal/scannetpp30_cache
+scenes: 50
+forced submission fallbacks: ['3864514494', '5942004064']
+[1/50] 09c1414f1b: cached
+[2/50] 0d2ee665be: cached
+/teamspace/studios/this_studio/VisualPromptGFSS/cgs3d/GFS-VL/pointcept/models/PLA/pcseg/external_libs/softgroup_ops/ops/functions.py:176: UserWarning: The torch.cuda.*DtypeTensor constructors are no longer recommended. It's best to use methods such as torch.tensor(data, dtype=*, device='cuda') to create tensors. (Triggered internally at ../torch/csrc/tensor/python_tensor.cpp:78.)
+  output_feats = torch.cuda.FloatTensor(M, C).zero_()
+  [lift] 21 posed frames with masks projected
+[3/50] 13c3e046d7: 1,670,693 pts mode=lift sparse=137,378 time=0.2m
+  [lift] 18 posed frames with masks projected
+[4/50] 1ada7a0617: 1,224,287 pts mode=lift sparse=589,080 time=0.5m
+  [lift] 15 posed frames with masks projected
+[5/50] 21d970d8de: 2,814,833 pts mode=lift sparse=238,169 time=0.8m
+  [lift] 19 posed frames with masks projected
+[6/50] 25f3b7a318: 1,228,186 pts mode=lift sparse=214,582 time=1.0m
+  [lift] 13 posed frames with masks projected
+[7/50] 27dd4da69e: 2,650,190 pts mode=lift sparse=641,676 time=1.2m
+  [lift] 15 posed frames with masks projected
+[8/50] 286b55a2bf: 349,825 pts mode=lift sparse=32,277 time=1.2m
+  [lift] 13 posed frames with masks projected
+[9/50] 31a2c91c43: 430,740 pts mode=lift sparse=43,274 time=1.3m
+[10/50] 3864514494: 684,530 pts mode=forced-dense sparse=0 time=1.3m
+  [lift] 21 posed frames with masks projected
+[11/50] 38d58a7a31: 2,429,626 pts mode=lift sparse=300,159 time=1.8m
+  [lift] 49 posed frames with masks projected
+[12/50] 3db0a1c8f3: 2,997,565 pts mode=lift sparse=1,648,897 time=2.7m
+  [lift] 20 posed frames with masks projected
+[13/50] 3e8bba0176: 1,276,390 pts mode=lift sparse=598,133 time=3.0m
+  [lift] 46 posed frames with masks projected
+[14/50] 3f15a9266d: 842,893 pts mode=lift sparse=365,527 time=3.4m
+  [lift] 11 posed frames with masks projected
+[15/50] 40aec5fffa: 762,893 pts mode=lift sparse=103,029 time=3.8m
+  [lift] 12 posed frames with masks projected
+[16/50] 45b0dac5e3: 524,936 pts mode=lift sparse=37,921 time=3.8m
+  [lift] 51 posed frames with masks projected
+[17/50] 5748ce6f01: 1,071,174 pts mode=lift sparse=495,327 time=4.4m
+  [lift] 20 posed frames with masks projected
+[18/50] 578511c8a9: 4,775,139 pts mode=lift sparse=1,703,456 time=5.2m
+[19/50] 5942004064: 1,919,546 pts mode=forced-dense sparse=0 time=5.3m
+  [lift] 8 posed frames with masks projected
+[20/50] 5eb31827b7: 970,913 pts mode=lift sparse=254,028 time=5.4m
+  [lift] 13 posed frames with masks projected
+[21/50] 5ee7c22ba0: 503,740 pts mode=lift sparse=66,781 time=5.4m
+  [lift] 136 posed frames with masks projected
+[22/50] 5f99900f09: 2,990,203 pts mode=lift sparse=866,832 time=7.3m
+  [lift] 30 posed frames with masks projected
+[23/50] 6115eddb86: 1,610,767 pts mode=lift sparse=354,682 time=7.6m
+  [lift] 19 posed frames with masks projected
+[24/50] 7831862f02: 2,184,428 pts mode=lift sparse=298,788 time=7.9m
+  [lift] 21 posed frames with masks projected
+[25/50] 7b6477cb95: 1,317,897 pts mode=lift sparse=611,949 time=8.4m
+  [lift] 13 posed frames with masks projected
+[26/50] 7bc286c1b6: 341,471 pts mode=lift sparse=40,733 time=8.4m
+  [lift] 38 posed frames with masks projected
+[27/50] 825d228aec: 550,213 pts mode=lift sparse=155,296 time=8.6m
+  [lift] 62 posed frames with masks projected
+[28/50] 9071e139d9: 2,046,982 pts mode=lift sparse=874,981 time=9.8m
+  [lift] 18 posed frames with masks projected
+[29/50] 99fa5c25e1: 826,090 pts mode=lift sparse=137,656 time=9.9m
+  [lift] 33 posed frames with masks projected
+[30/50] a24f64f7fb: 735,108 pts mode=lift sparse=281,032 time=10.4m
+  [lift] 15 posed frames with masks projected
+[31/50] a8bf42d646: 2,198,273 pts mode=lift sparse=157,715 time=10.6m
+  [lift] 43 posed frames with masks projected
+[32/50] a980334473: 565,326 pts mode=lift sparse=186,061 time=10.8m
+  [lift] 20 posed frames with masks projected
+[33/50] ac48a9b736: 4,584,116 pts mode=lift sparse=1,279,213 time=11.4m
+  [lift] 74 posed frames with masks projected
+[34/50] acd95847c5: 1,184,026 pts mode=lift sparse=678,340 time=12.6m
+  [lift] 17 posed frames with masks projected
+[35/50] b0a08200c9: 1,380,940 pts mode=lift sparse=257,242 time=12.8m
+  [lift] 12 posed frames with masks projected
+[36/50] bcd2436daf: 782,527 pts mode=lift sparse=68,432 time=12.9m
+  [lift] 19 posed frames with masks projected
+[37/50] bde1e479ad: 2,577,673 pts mode=lift sparse=200,290 time=13.1m
+  [lift] 60 posed frames with masks projected
+[38/50] c49a8c6cff: 775,088 pts mode=lift sparse=297,009 time=13.5m
+  [lift] 20 posed frames with masks projected
+[39/50] c4c04e6d6c: 3,474,035 pts mode=lift sparse=509,644 time=13.9m
+  [lift] 17 posed frames with masks projected
+[40/50] c50d2d1d42: 1,132,080 pts mode=lift sparse=589,915 time=14.1m
+  [lift] 25 posed frames with masks projected
+[41/50] c5439f4607: 1,658,586 pts mode=lift sparse=611,167 time=14.6m
+  [lift] 68 posed frames with masks projected
+[42/50] cc5237fd77: 859,564 pts mode=lift sparse=697,753 time=15.4m
+  [lift] 44 posed frames with masks projected
+[43/50] d755b3d9d8: 1,343,630 pts mode=lift sparse=546,699 time=15.8m
+  [lift] 10 posed frames with masks projected
+[44/50] e398684d27: 683,916 pts mode=lift sparse=46,075 time=15.9m
+  [lift] 73 posed frames with masks projected
+[45/50] e7af285f7d: 1,138,546 pts mode=lift sparse=432,522 time=16.3m
+  [lift] 37 posed frames with masks projected
+[46/50] f2dc06b1d2: 572,935 pts mode=lift sparse=195,869 time=16.5m
+  [lift] 8 posed frames with masks projected
+[47/50] f3685d06a9: 570,717 pts mode=lift sparse=74,582 time=16.6m
+  [lift] 17 posed frames with masks projected
+[48/50] f3d64c30f8: 1,779,444 pts mode=lift sparse=311,215 time=16.7m
+  [lift] 38 posed frames with masks projected
+[49/50] f9f95681fd: 271,704 pts mode=lift sparse=58,843 time=17.1m
+  [lift] 57 posed frames with masks projected
+[50/50] fb5a96b1a2: 1,893,903 pts mode=lift sparse=1,020,596 time=17.9m
+
+========================================================================================
+IDENTITY CHECK
+========================================================================================
+dense     base 32.10 | novel 16.16 | HM 21.50
+tau=0.15  base 30.39 | novel 31.64 | HM 31.00
+runtime min: 17.95

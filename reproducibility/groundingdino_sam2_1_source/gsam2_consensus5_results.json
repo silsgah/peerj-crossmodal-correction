@@ -1,0 +1,388 @@
+{
+  "experiment": "gsam2_cross_view_verification_5scene",
+  "scenes": [
+    "scene0011_00",
+    "scene0246_00",
+    "scene0458_01",
+    "scene0621_00",
+    "scene0578_00"
+  ],
+  "base_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    8,
+    10,
+    14,
+    16,
+    18,
+    23
+  ],
+  "novel_ids": [
+    5,
+    7,
+    9,
+    11,
+    12,
+    13,
+    15,
+    17,
+    19,
+    20,
+    21,
+    22,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    31,
+    32,
+    34,
+    35,
+    36,
+    39,
+    40,
+    41,
+    42,
+    45,
+    47,
+    48,
+    51,
+    53,
+    54,
+    61,
+    65,
+    71,
+    80,
+    81,
+    85,
+    101,
+    103,
+    117,
+    118,
+    172,
+    173
+  ],
+  "thresholds": [
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7
+  ],
+  "total_points": 906017,
+  "visible_points": 703061,
+  "candidate_points": 197747,
+  "official": {
+    "dense_only": {
+      "base_mIoU": 32.49288742782284,
+      "novel_mIoU": 15.191369804517507,
+      "HM": 20.70333051545733,
+      "overwrite_coverage_pct": 0.0,
+      "delta_HM_vs_direct": 2.881338147398207
+    },
+    "direct_any": {
+      "base_mIoU": 29.44481666866216,
+      "novel_mIoU": 12.778072603209145,
+      "HM": 17.821992368059124,
+      "overwrite_coverage_pct": 21.825970152877925,
+      "delta_HM_vs_direct": 0.0
+    },
+    "consensus_0.20": {
+      "base_mIoU": 29.44481666866216,
+      "novel_mIoU": 12.778072603209145,
+      "HM": 17.821992368059124,
+      "overwrite_coverage_pct": 21.825970152877925,
+      "delta_HM_vs_direct": 0.0
+    },
+    "consensus_0.30": {
+      "base_mIoU": 29.866517753204985,
+      "novel_mIoU": 13.36127809475333,
+      "HM": 18.462882115295585,
+      "overwrite_coverage_pct": 19.069178613646322,
+      "delta_HM_vs_direct": 0.6408897472364607
+    },
+    "consensus_0.40": {
+      "base_mIoU": 30.173092316535516,
+      "novel_mIoU": 13.671505793294603,
+      "HM": 18.8169865475237,
+      "overwrite_coverage_pct": 12.648658910373646,
+      "delta_HM_vs_direct": 0.9949941794645767
+    },
+    "consensus_0.50": {
+      "base_mIoU": 30.246350380090796,
+      "novel_mIoU": 13.678648866964288,
+      "HM": 18.837983537776473,
+      "overwrite_coverage_pct": 12.48983186849695,
+      "delta_HM_vs_direct": 1.0159911697173492
+    },
+    "consensus_0.60": {
+      "base_mIoU": 32.3641369214094,
+      "novel_mIoU": 15.042247829798573,
+      "HM": 20.538557028733113,
+      "overwrite_coverage_pct": 5.414909433266705,
+      "delta_HM_vs_direct": 2.7165646606739884
+    },
+    "consensus_0.70": {
+      "base_mIoU": 32.46050432998888,
+      "novel_mIoU": 15.606653647185242,
+      "HM": 21.07883509699761,
+      "overwrite_coverage_pct": 3.850148507147217,
+      "delta_HM_vs_direct": 3.256842728938487
+    }
+  },
+  "per_scene": [
+    {
+      "scene": "scene0011_00",
+      "n_points": 237360,
+      "n_frames": 10,
+      "visible_points": 195598,
+      "candidate_points": 47968,
+      "methods": {
+        "dense_only": {
+          "base_mIoU": 30.85084898883376,
+          "novel_mIoU": 15.930462951799958,
+          "HM": 21.011309279734313
+        },
+        "direct_any": {
+          "base_mIoU": 29.50149827892139,
+          "novel_mIoU": 12.210562060522337,
+          "HM": 17.272216844801708
+        },
+        "consensus_0.20": {
+          "base_mIoU": 29.50149827892139,
+          "novel_mIoU": 12.210562060522337,
+          "HM": 17.272216844801708
+        },
+        "consensus_0.30": {
+          "base_mIoU": 29.804936772524965,
+          "novel_mIoU": 11.49986482149128,
+          "HM": 16.596266325936583
+        },
+        "consensus_0.40": {
+          "base_mIoU": 30.80288543542536,
+          "novel_mIoU": 11.496729895321256,
+          "HM": 16.744003512968106
+        },
+        "consensus_0.50": {
+          "base_mIoU": 30.804081094584774,
+          "novel_mIoU": 11.496729895321256,
+          "HM": 16.744180157799846
+        },
+        "consensus_0.60": {
+          "base_mIoU": 31.174348537287884,
+          "novel_mIoU": 10.719149331042969,
+          "HM": 15.952952809976653
+        },
+        "consensus_0.70": {
+          "base_mIoU": 31.196579954150966,
+          "novel_mIoU": 12.265815573569766,
+          "HM": 17.608394180651203
+        }
+      }
+    },
+    {
+      "scene": "scene0246_00",
+      "n_points": 201062,
+      "n_frames": 10,
+      "visible_points": 139711,
+      "candidate_points": 46997,
+      "methods": {
+        "dense_only": {
+          "base_mIoU": 26.417223360826185,
+          "novel_mIoU": 10.017498772929164,
+          "HM": 14.526500387722093
+        },
+        "direct_any": {
+          "base_mIoU": 21.670718980471193,
+          "novel_mIoU": 9.821897347063144,
+          "HM": 13.517300376034239
+        },
+        "consensus_0.20": {
+          "base_mIoU": 21.670718980471193,
+          "novel_mIoU": 9.821897347063144,
+          "HM": 13.517300376034239
+        },
+        "consensus_0.30": {
+          "base_mIoU": 21.719792408200547,
+          "novel_mIoU": 9.98286705485555,
+          "HM": 13.678713631126085
+        },
+        "consensus_0.40": {
+          "base_mIoU": 21.76906614464089,
+          "novel_mIoU": 9.280004140379434,
+          "HM": 13.01275832738378
+        },
+        "consensus_0.50": {
+          "base_mIoU": 21.76906614464089,
+          "novel_mIoU": 9.280004140379434,
+          "HM": 13.01275832738378
+        },
+        "consensus_0.60": {
+          "base_mIoU": 26.851787206758605,
+          "novel_mIoU": 11.357645755599387,
+          "HM": 15.963235429300607
+        },
+        "consensus_0.70": {
+          "base_mIoU": 26.7799469868933,
+          "novel_mIoU": 11.557095634071036,
+          "HM": 16.14618067767342
+        }
+      }
+    },
+    {
+      "scene": "scene0458_01",
+      "n_points": 69167,
+      "n_frames": 10,
+      "visible_points": 37777,
+      "candidate_points": 12602,
+      "methods": {
+        "dense_only": {
+          "base_mIoU": 31.059248896785398,
+          "novel_mIoU": 8.286042850373834,
+          "HM": 13.08203629105236
+        },
+        "direct_any": {
+          "base_mIoU": 30.68120895330132,
+          "novel_mIoU": 11.353124867220385,
+          "HM": 16.57348004188195
+        },
+        "consensus_0.20": {
+          "base_mIoU": 30.68120895330132,
+          "novel_mIoU": 11.353124867220385,
+          "HM": 16.57348004188195
+        },
+        "consensus_0.30": {
+          "base_mIoU": 30.490009653888432,
+          "novel_mIoU": 10.29297885205639,
+          "HM": 15.390388790204634
+        },
+        "consensus_0.40": {
+          "base_mIoU": 30.377524730366208,
+          "novel_mIoU": 10.408085268786582,
+          "HM": 15.504089194933812
+        },
+        "consensus_0.50": {
+          "base_mIoU": 30.377524730366208,
+          "novel_mIoU": 10.408085268786582,
+          "HM": 15.504089194933812
+        },
+        "consensus_0.60": {
+          "base_mIoU": 30.440289681076404,
+          "novel_mIoU": 9.280141537487156,
+          "HM": 14.223923961352938
+        },
+        "consensus_0.70": {
+          "base_mIoU": 30.55552895449583,
+          "novel_mIoU": 7.989160172839623,
+          "HM": 12.666492868932433
+        }
+      }
+    },
+    {
+      "scene": "scene0621_00",
+      "n_points": 250821,
+      "n_frames": 10,
+      "visible_points": 219823,
+      "candidate_points": 59415,
+      "methods": {
+        "dense_only": {
+          "base_mIoU": 35.92445635369364,
+          "novel_mIoU": 0.0,
+          "HM": 0.0
+        },
+        "direct_any": {
+          "base_mIoU": 26.75386335069851,
+          "novel_mIoU": 0.0,
+          "HM": 0.0
+        },
+        "consensus_0.20": {
+          "base_mIoU": 26.75386335069851,
+          "novel_mIoU": 0.0,
+          "HM": 0.0
+        },
+        "consensus_0.30": {
+          "base_mIoU": 26.75397148663108,
+          "novel_mIoU": 0.0,
+          "HM": 0.0
+        },
+        "consensus_0.40": {
+          "base_mIoU": 28.297571593378972,
+          "novel_mIoU": 0.0,
+          "HM": 0.0
+        },
+        "consensus_0.50": {
+          "base_mIoU": 28.297571593378972,
+          "novel_mIoU": 0.0,
+          "HM": 0.0
+        },
+        "consensus_0.60": {
+          "base_mIoU": 33.31360378950374,
+          "novel_mIoU": 0.0,
+          "HM": 0.0
+        },
+        "consensus_0.70": {
+          "base_mIoU": 33.97244827836241,
+          "novel_mIoU": 0.0,
+          "HM": 0.0
+        }
+      }
+    },
+    {
+      "scene": "scene0578_00",
+      "n_points": 147607,
+      "n_frames": 10,
+      "visible_points": 110152,
+      "candidate_points": 30765,
+      "methods": {
+        "dense_only": {
+          "base_mIoU": 32.07922362745769,
+          "novel_mIoU": 22.531562734445437,
+          "HM": 26.470779411394595
+        },
+        "direct_any": {
+          "base_mIoU": 22.627904549301203,
+          "novel_mIoU": 11.94089465809184,
+          "HM": 15.632444907069676
+        },
+        "consensus_0.20": {
+          "base_mIoU": 22.627904549301203,
+          "novel_mIoU": 11.94089465809184,
+          "HM": 15.632444907069676
+        },
+        "consensus_0.30": {
+          "base_mIoU": 26.28044693389843,
+          "novel_mIoU": 14.67823226442508,
+          "HM": 18.83608122424262
+        },
+        "consensus_0.40": {
+          "base_mIoU": 28.104298320269443,
+          "novel_mIoU": 13.750455097821005,
+          "HM": 18.466093360932394
+        },
+        "consensus_0.50": {
+          "base_mIoU": 28.72735785592355,
+          "novel_mIoU": 13.750455097821005,
+          "HM": 18.598614985524602
+        },
+        "consensus_0.60": {
+          "base_mIoU": 30.66544086648956,
+          "novel_mIoU": 16.10056294532091,
+          "HM": 21.114947640330243
+        },
+        "consensus_0.70": {
+          "base_mIoU": 31.29223910356909,
+          "novel_mIoU": 16.840518991983185,
+          "HM": 21.8968356593731
+        }
+      }
+    }
+  ],
+  "runtime_sec": 8.906512975692749
+}

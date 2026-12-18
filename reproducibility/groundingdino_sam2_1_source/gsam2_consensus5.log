@@ -1,0 +1,77 @@
+================================================================================
+GSAM2 CROSS-VIEW VERIFICATION — 5-SCENE DIAGNOSTIC
+================================================================================
+scenes       : 5
+base classes : 12
+novel classes: 45
+sparse source: GroundingDINO + SAM2.1 hard semantic masks
+dense source : frozen RegionPLC cache
+direct       : any novel GSAM2 vote
+consensus    : winning novel votes / geometrically visible views
+existing files are READ ONLY
+================================================================================
+
+[1/5] scene0011_00
+  points       : 237,360
+  frames       : 10
+  visible      : 195,598 (82.41%)
+  candidates   : 47,968 (20.21%)
+  HM           : dense_only=21.01 | direct_any=17.27 | consensus_0.20=17.27 | consensus_0.30=16.60 | consensus_0.40=16.74 | consensus_0.50=16.74 | consensus_0.60=15.95 | consensus_0.70=17.61
+  elapsed      : 0.6s
+
+[2/5] scene0246_00
+  points       : 201,062
+  frames       : 10
+  visible      : 139,711 (69.49%)
+  candidates   : 46,997 (23.37%)
+  HM           : dense_only=14.53 | direct_any=13.52 | consensus_0.20=13.52 | consensus_0.30=13.68 | consensus_0.40=13.01 | consensus_0.50=13.01 | consensus_0.60=15.96 | consensus_0.70=16.15
+  elapsed      : 0.3s
+
+[3/5] scene0458_01
+  points       : 69,167
+  frames       : 10
+  visible      : 37,777 (54.62%)
+  candidates   : 12,602 (18.22%)
+  HM           : dense_only=13.08 | direct_any=16.57 | consensus_0.20=16.57 | consensus_0.30=15.39 | consensus_0.40=15.50 | consensus_0.50=15.50 | consensus_0.60=14.22 | consensus_0.70=12.67
+  elapsed      : 0.1s
+
+[4/5] scene0621_00
+  points       : 250,821
+  frames       : 10
+  visible      : 219,823 (87.64%)
+  candidates   : 59,415 (23.69%)
+  HM           : dense_only=0.00 | direct_any=0.00 | consensus_0.20=0.00 | consensus_0.30=0.00 | consensus_0.40=0.00 | consensus_0.50=0.00 | consensus_0.60=0.00 | consensus_0.70=0.00
+  elapsed      : 0.4s
+
+[5/5] scene0578_00
+  points       : 147,607
+  frames       : 10
+  visible      : 110,152 (74.63%)
+  candidates   : 30,765 (20.84%)
+  HM           : dense_only=26.47 | direct_any=15.63 | consensus_0.20=15.63 | consensus_0.30=18.84 | consensus_0.40=18.47 | consensus_0.50=18.60 | consensus_0.60=21.11 | consensus_0.70=21.90
+  elapsed      : 0.2s
+
+================================================================================
+AGGREGATE RESULTS — FIVE SCENES
+================================================================================
+Method                    Base     Novel        HM    Coverage  ΔHM vs Direct
+--------------------------------------------------------------------------------
+dense_only               32.49     15.19     20.70       0.00%           2.88
+direct_any               29.44     12.78     17.82      21.83%           0.00
+consensus_0.20           29.44     12.78     17.82      21.83%           0.00
+consensus_0.30           29.87     13.36     18.46      19.07%           0.64
+consensus_0.40           30.17     13.67     18.82      12.65%           0.99
+consensus_0.50           30.25     13.68     18.84      12.49%           1.02
+consensus_0.60           32.36     15.04     20.54       5.41%           2.72
+consensus_0.70           32.46     15.61     21.08       3.85%           3.26
+--------------------------------------------------------------------------------
+visible coverage : 77.60%
+GSAM2 candidates : 21.83%
+
+PRIMARY PRE-SPECIFIED COMPARISON
+Direct any-vote HM : 17.82
+Consensus tau=.50  : 18.84
+Delta HM           : +1.02
+
+Saved: /teamspace/studios/this_studio/3D-RL/journal_ivc/outputs/gsam2_consensus5_results.json
+Runtime: 8.9s
