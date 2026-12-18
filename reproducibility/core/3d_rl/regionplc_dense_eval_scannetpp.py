@@ -25,9 +25,9 @@ segment.npy dtype/shape (the loader below takes channel 0 if it is 2-D, else use
 
 Run (cloudspace env, after download + extract):
   python regionplc_dense_eval_scannetpp.py \
-    --gfsvl_dir /teamspace/studios/this_studio/VisualPromptGFSS/cgs3d/GFS-VL \
-    --data_root /teamspace/studios/this_studio/VisualPromptGFSS/cgs3d/GFS-VL/data/ScanNetpp/val \
-    --vlm_weight /teamspace/studios/this_studio/VisualPromptGFSS/cgs3d/GFS-VL/pretrain_weights/3d_vlm_weight/sparseunet32_636.pth \
+    --gfsvl_dir /path/to/VisualPromptGFSS/cgs3d/GFS-VL \
+    --data_root /path/to/ScanNetpp/val \
+    --vlm_weight /path/to/sparseunet32_636.pth \
     --max_scenes 20
 """
 import os, sys, glob, argparse

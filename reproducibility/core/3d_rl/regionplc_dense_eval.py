@@ -14,9 +14,9 @@ debug pass (spconv input format / v2p_map / voxel cfg keys are the likely fricti
 
 Run (cloudspace env, after download):
   python regionplc_dense_eval.py \
-    --gfsvl_dir /teamspace/studios/this_studio/VisualPromptGFSS/cgs3d/GFS-VL \
-    --data_root /teamspace/studios/this_studio/VisualPromptGFSS/cgs3d/GFS-VL/data/ScanNet200/val \
-    --vlm_weight /teamspace/studios/this_studio/VisualPromptGFSS/cgs3d/GFS-VL/pretrain_weights/3d_vlm_weight/sparseunet32_636.pth \
+    --gfsvl_dir /path/to/VisualPromptGFSS/cgs3d/GFS-VL \
+    --data_root /path/to/ScanNet200/val \
+    --vlm_weight /path/to/sparseunet32_636.pth \
     --max_scenes 20
 """
 import os, sys, glob, argparse

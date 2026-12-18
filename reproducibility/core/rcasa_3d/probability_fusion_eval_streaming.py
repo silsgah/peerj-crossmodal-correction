@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import gc
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -504,7 +505,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(
         description="RCASA-3D probability-fusion evaluator (streaming, memory bounded)."
     )
-    root = "/teamspace/studios/this_studio/VisualPromptGFSS"
+    root = os.environ.get("PEERJ_VISUALPROMPT_ROOT", "/path/to/VisualPromptGFSS")
     ap.add_argument(
         "--cache_dir",
         default=f"{root}/rcasa/experiments/scannet200_full/pipeline_cache",

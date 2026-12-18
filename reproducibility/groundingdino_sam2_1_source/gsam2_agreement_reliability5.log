@@ -76,7 +76,7 @@ Proposal precision non-decreasing : True
 Damage rate non-increasing        : False
 Net benefit non-decreasing        : False
 
-Saved: /teamspace/studios/this_studio/3D-RL/journal_ivc/outputs/gsam2_agreement_reliability5.json
+Saved: <EXPERIMENT_ROOT>/3D-RL/journal_ivc/outputs/gsam2_agreement_reliability5.json
 Runtime: 6.0s
 
 J2 COMPLETE — ALL HARD CONSISTENCY CHECKS PASSED

@@ -33,6 +33,7 @@ the established 12 base and 45 novel ScanNet200 GFSS classes.
 
 from pathlib import Path
 import json
+import os
 import time
 
 import numpy as np
@@ -42,14 +43,15 @@ from rcasa_3d.cache import load_class_space
 from rcasa_3d.regime_analysis import scene_iu, metrics_from_iu
 
 
-RL = Path("/teamspace/studios/this_studio/3D-RL")
-VISUAL = Path("/teamspace/studios/this_studio/VisualPromptGFSS")
+EXPERIMENT_ROOT = Path(os.environ.get("PEERJ_EXPERIMENT_ROOT", "/path/to/experiment-root"))
+RL = Path(os.environ.get("PEERJ_RL_ROOT", str(EXPERIMENT_ROOT / "3D-RL")))
+VISUAL = Path(os.environ.get("PEERJ_VISUALPROMPT_ROOT", str(EXPERIMENT_ROOT / "VisualPromptGFSS")))
 
 CACHE_ROOT = RL / "outputs/pipeline_cache_prob_full312"
 HARD_ROOT = RL / "masks_gdino_sam2/source_indep5_hard10"
 FRAMES_ROOT = RL / "data/frames2d"
 
-GT_ROOT = "/teamspace/studios/this_studio/datasets/GFS_PCS/ScanNet200"
+GT_ROOT = os.environ.get("PEERJ_SCANNET200_ROOT", str(EXPERIMENT_ROOT / "datasets/GFS_PCS/ScanNet200"))
 GFSVL = VISUAL / "GFS-VL"
 
 SCENE_FILE = RL / "gsam2_source_indep5_scenes.txt"

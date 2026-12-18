@@ -73,5 +73,5 @@ Direct any-vote HM : 17.82
 Consensus tau=.50  : 18.84
 Delta HM           : +1.02
 
-Saved: /teamspace/studios/this_studio/3D-RL/journal_ivc/outputs/gsam2_consensus5_results.json
+Saved: <EXPERIMENT_ROOT>/3D-RL/journal_ivc/outputs/gsam2_consensus5_results.json
 Runtime: 8.9s

@@ -34,6 +34,7 @@ is performed: ``l2`` is left at the 2D default of 1.0.
 from __future__ import annotations
 
 import argparse
+import os
 import json
 import sys
 import tempfile
@@ -686,7 +687,7 @@ def selftest(n_scenes: int = 8, n_points: int = 4000) -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(
         description="RCASA-3D contextual reliability r_s(x): implement + evaluate.")
-    root = "/teamspace/studios/this_studio/VisualPromptGFSS"
+    root = os.environ.get("PEERJ_VISUALPROMPT_ROOT", "/path/to/VisualPromptGFSS")
     ap.add_argument("--cache_dir",
                     default=f"{root}/cgs3d_rlreward/outputs/pipeline_cache")
     ap.add_argument("--gt_root", default=f"{root}/cgs3d_rlreward/data/scannet_pc")

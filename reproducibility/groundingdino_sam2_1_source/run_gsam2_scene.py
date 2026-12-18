@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import argparse
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -8,7 +9,8 @@ from pathlib import Path
 import numpy as np
 
 
-RL = Path("/workspace/3D-RL")
+RL = Path(os.environ.get("PEERJ_DOCKER_RL_ROOT", "/workspace/3D-RL"))
+HOST_RL_ROOT = os.environ.get("PEERJ_HOST_RL_ROOT", "/path/to/3D-RL")
 
 TEMPLATE = RL / "gen_gsam2_sourceindep5_scene0011_00.py"
 
@@ -67,10 +69,7 @@ def make_frame_list(scene: str) -> Path:
 
     # Generator runs inside Docker, therefore store Docker-visible paths.
     lines = [
-        str(p).replace(
-            "/teamspace/studios/this_studio/3D-RL",
-            "/workspace/3D-RL",
-        )
+        str(p).replace(HOST_RL_ROOT, str(RL))
         for p in chosen
     ]
 

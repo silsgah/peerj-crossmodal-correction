@@ -1,8 +1,8 @@
 ========================================================================================
 ACCV OCCLUSION / Z-BUFFER CONTROL
 ========================================================================================
-cache       : /teamspace/studios/this_studio/VisualPromptGFSS/rcasa/experiments/accv_rebuttal/dense57
-frames      : /teamspace/studios/this_studio/VisualPromptGFSS/cgs3d/data/scannet/frames2d
+cache       : <EXPERIMENT_ROOT>/VisualPromptGFSS/rcasa/experiments/accv_rebuttal/dense57
+frames      : <EXPERIMENT_ROOT>/VisualPromptGFSS/cgs3d/data/scannet/frames2d
 scenes      : 312
 tau         : 0.5
 stride      : 1

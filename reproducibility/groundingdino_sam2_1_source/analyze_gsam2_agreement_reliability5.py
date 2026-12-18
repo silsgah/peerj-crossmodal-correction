@@ -38,6 +38,7 @@ operating threshold. The pre-specified tau=.50 comparison remains unchanged.
 
 from pathlib import Path
 import json
+import os
 import sys
 import time
 
@@ -47,11 +48,12 @@ import numpy as np
 # Paths
 # -------------------------------------------------------------------------
 
-RL = Path("/teamspace/studios/this_studio/3D-RL")
-VISUAL = Path("/teamspace/studios/this_studio/VisualPromptGFSS")
+EXPERIMENT_ROOT = Path(os.environ.get("PEERJ_EXPERIMENT_ROOT", "/path/to/experiment-root"))
+RL = Path(os.environ.get("PEERJ_RL_ROOT", str(EXPERIMENT_ROOT / "3D-RL")))
+VISUAL = Path(os.environ.get("PEERJ_VISUALPROMPT_ROOT", str(EXPERIMENT_ROOT / "VisualPromptGFSS")))
 
 CACHE_ROOT = RL / "outputs/pipeline_cache_prob_full312"
-GT_ROOT = "/teamspace/studios/this_studio/datasets/GFS_PCS/ScanNet200"
+GT_ROOT = os.environ.get("PEERJ_SCANNET200_ROOT", str(EXPERIMENT_ROOT / "datasets/GFS_PCS/ScanNet200"))
 GFSVL = VISUAL / "GFS-VL"
 SCENE_FILE = RL / "gsam2_source_indep5_scenes.txt"
 
