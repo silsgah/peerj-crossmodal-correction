@@ -1,0 +1,9 @@
+# Dataset/model artifacts and generated caches are not part of this repository.
+*.npz
+*.npy
+*.pth
+*.pt
+*.ckpt
+*_cache/
+cache_*/
+outputs/
