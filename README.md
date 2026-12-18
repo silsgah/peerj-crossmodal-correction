@@ -1,6 +1,6 @@
-# PeerJ Computer Science working copy
+# PeerJ Computer Science submission materials
 
-This folder is a separate PeerJ-format working copy. The original `IVC.tex`, `IVC.pdf`, bibliography, and figures in the parent directory have not been changed.
+This repository contains the current PeerJ-format manuscript, figures, bibliography, and experiment reproducibility records. The original IVC manuscript files were kept unchanged in the private thesis workspace.
 
 ## Target journal
 
@@ -34,4 +34,4 @@ The layout follows the PeerJ LaTeX template maintained by Overleaf and PeerJ: <h
 
 ## Availability statement status
 
-The public PeerJ-only release is at [github.com/silsgah/peerj-crossmodal-correction](https://github.com/silsgah/peerj-crossmodal-correction). It includes the manuscript, evaluation scripts, and saved output records in `reproducibility/`. Reported values were checked against the current PeerJ claims; Studio originals were left unchanged and no experiments were rerun. Large precomputed caches, ScanNet data, and model checkpoints are not included. The scripts still need portable path/environment instructions. No code license has been selected yet; add one before final submission so reuse terms are clear. A DOI archive of a frozen release would make the citation more durable.
+The public release is at [github.com/silsgah/peerj-crossmodal-correction](https://github.com/silsgah/peerj-crossmodal-correction). It includes the manuscript, evaluation scripts, and saved output records in `reproducibility/`. Reported values were checked against the current PeerJ claims; Studio originals were left unchanged and no experiments were rerun. Large precomputed caches, ScanNet data, and model checkpoints are not included. The scripts still need portable path/environment instructions. No code license has been selected yet; add one before final submission so reuse terms are clear. A DOI archive of a frozen release would make the citation more durable.
